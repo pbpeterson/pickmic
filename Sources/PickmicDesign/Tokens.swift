@@ -98,6 +98,13 @@ public enum PK {
         public static let labelS = TextStyle(size: 11, lineHeight: 16, weight: .medium)      // Label/S
     }
 
+    // MARK: Elevation (effect style "Elevation/2": y 10, blur 30, black 40%). SwiftUI radius = blur / 2.
+    public enum Elevation {
+        public static let floatingShadow = Color(hex: 0x000000, alpha: 0x66 / 255)
+        public static let floatingRadius: CGFloat = 15
+        public static let floatingY: CGFloat = 10
+    }
+
     // MARK: Component boxes (exact sizes in the Figma components)
     public enum Size {
         public static let popoverWidth: CGFloat = 320
