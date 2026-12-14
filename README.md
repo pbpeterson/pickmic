@@ -24,7 +24,7 @@ You do this once. You can also run `xattr -dr com.apple.quarantine /Applications
 You also need Swift 6.2 or later.
 
 ```sh
-git clone <repository-url> pickmic && cd pickmic   # TODO: add the repository URL
+git clone https://github.com/pbpeterson/pickmic.git && cd pickmic
 scripts/make-app.sh
 open .build/app/Pickmic.app
 ```
@@ -87,7 +87,6 @@ Open the menu bar icon, then **Pickmic Settings…**. The names below are the En
 - It works with input devices only (microphones).
 - Arabic, Bengali and Hindi are not included yet. A Mac set to one of them uses English.
 - Memory: about 15 MB when idle, measured on one Mac with `footprint`.
-- TODO: choose and add a license.
 
 ## Develop
 
@@ -107,3 +106,7 @@ The script runs `swift test` with the right plugin path for the Command Line Too
 | `PickmicApp` | The `@main` entry point. |
 
 To add a language, add `Resources/<id>.lproj/Localizable.strings` with all keys in `PickmicL10n`.
+
+## License
+
+Pickmic is free software under the [MIT License](LICENSE).
