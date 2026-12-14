@@ -74,6 +74,7 @@ public enum PK {
         public static let md: CGFloat = 10
         public static let lg: CGFloat = 14
         public static let xl: CGFloat = 20
+        public static let full: CGFloat = 999   // radius/full (capsule)
     }
 
     // MARK: Text styles (font SF Pro = the system font on macOS). Line heights are fixed pixel values.
@@ -133,5 +134,8 @@ public enum PK {
         public static let menuBarIconWidth: CGFloat = 36
         public static let menuBarIconHeight: CGFloat = 24
         public static let buttonHeight: CGFloat = 28
+        public static let popUpWidth: CGFloat = 168               // Figma "Pop-up button" (fixed in every state)
+        public static let popUpHeight: CGFloat = 28
+        public static let popUpChevron: CGFloat = 14
     }
 }

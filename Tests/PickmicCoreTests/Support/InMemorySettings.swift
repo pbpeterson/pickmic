@@ -12,6 +12,7 @@ final class InMemorySettings: SettingsStoring {
         var restoreSystemDefaultOnDisable = false
         var openAtLogin = false
         var knownDeviceNames: [String: String] = [:]
+        var languageOverride: String?
     }
 
     private let state = Mutex(State())
@@ -62,5 +63,10 @@ final class InMemorySettings: SettingsStoring {
     var knownDeviceNames: [String: String] {
         get { state.withLock { $0.knownDeviceNames } }
         set { state.withLock { $0.knownDeviceNames = newValue } }
+    }
+
+    var languageOverride: String? {
+        get { state.withLock { $0.languageOverride } }
+        set { state.withLock { $0.languageOverride = newValue } }
     }
 }

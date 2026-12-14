@@ -34,6 +34,9 @@
 "settings.notify.detail" = "Mostra uma notificação ao ignorar um microfone.";
 "settings.restore.title" = "Voltar ao padrão ao desligar";
 "settings.restore.detail" = "Devolve a escolha ao macOS quando o automático está desligado.";
+"settings.language.title" = "Idioma";
+"settings.language.detail" = "Por padrão, usa o idioma do Mac.";
+"language.automatic" = "Automático";
 
 /* Notifications */
 "notification.kept.title" = "Microfone mantido";

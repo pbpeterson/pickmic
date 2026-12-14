@@ -11,6 +11,7 @@ public final class UserDefaultsSettingsStore: SettingsStoring, @unchecked Sendab
         static let restoreSystemDefaultOnDisable = "pickmic.restoreSystemDefaultOnDisable"
         static let openAtLogin = "pickmic.openAtLogin"
         static let knownDeviceNames = "pickmic.knownDeviceNames"
+        static let language = "pickmic.language"
     }
 
     private let defaults: UserDefaults
@@ -48,6 +49,17 @@ public final class UserDefaultsSettingsStore: SettingsStoring, @unchecked Sendab
     public var knownDeviceNames: [String: String] {
         get { defaults.dictionary(forKey: Key.knownDeviceNames) as? [String: String] ?? [:] }
         set { defaults.set(newValue, forKey: Key.knownDeviceNames) }
+    }
+
+    public var languageOverride: String? {
+        get { defaults.string(forKey: Key.language) }
+        set {
+            if let newValue {
+                defaults.set(newValue, forKey: Key.language)
+            } else {
+                defaults.removeObject(forKey: Key.language)
+            }
+        }
     }
 
     private func bool(_ key: String, default fallback: Bool) -> Bool {

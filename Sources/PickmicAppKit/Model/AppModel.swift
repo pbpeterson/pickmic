@@ -1,6 +1,7 @@
 import Foundation
 import Observation
 import PickmicCore
+import PickmicL10n
 
 /// One line of the popover list.
 public struct DeviceItem: Sendable, Equatable, Identifiable {
@@ -35,6 +36,10 @@ public final class AppModel {
     public private(set) var priorityItems: [PriorityItem] = []
     /// True after the login item service threw an error. The view shows a message.
     public private(set) var loginItemFailed = false
+    /// The language picked by hand, or `nil` when the app follows the Mac.
+    public private(set) var language: String?
+    /// Grows each time the language changes. Views use it as their identity so every text is drawn again.
+    public private(set) var languageRevision = 0
 
     private var automaticState: Bool
     private var notifyState: Bool
@@ -64,6 +69,10 @@ public final class AppModel {
         self.notifyState = settings.notifyOnSwitch
         self.restoreState = settings.restoreSystemDefaultOnDisable
         self.openAtLoginState = loginItem.isEnabled
+        // A saved id the app does not ship is dropped, so the app starts in automatic mode.
+        let saved = settings.languageOverride.flatMap { L10n.supportedLanguages.contains($0) ? $0 : nil }
+        self.language = saved
+        L10n.setOverride(saved)
     }
 
     // MARK: Settings mirrors
@@ -96,6 +105,17 @@ public final class AppModel {
     public var openAtLogin: Bool {
         get { openAtLoginState }
         set { setOpenAtLogin(newValue) }
+    }
+
+    /// The user picked a language in Settings. `nil` is automatic (the language of the Mac).
+    /// Saves it, applies it at once, rebuilds the texts the model owns and bumps `languageRevision`.
+    public func setLanguage(_ id: String?) {
+        let valid = id.flatMap { L10n.supportedLanguages.contains($0) ? $0 : nil }
+        settings.languageOverride = valid
+        language = valid
+        L10n.setOverride(valid)
+        reload()
+        languageRevision += 1
     }
 
     // MARK: Lifecycle

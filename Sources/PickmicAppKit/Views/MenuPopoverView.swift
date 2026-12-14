@@ -46,6 +46,8 @@ public struct MenuPopoverView: View {
             MenuItemRow(L10n.string(.menuSound), action: openSoundSettings)
             MenuItemRow(L10n.string(.menuQuit), shortcut: "⌘Q", action: quit)
         }
+        // A new identity after a language change draws every text again in the new language.
+        .id(model.languageRevision)
         // The Figma frame has an inside 1 pt border on top of the 8 pt padding.
         .padding(PK.Space.s2 + PK.Size.dividerHeight)
         .frame(width: PK.Size.popoverWidth)

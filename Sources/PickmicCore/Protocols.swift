@@ -28,6 +28,9 @@ public protocol SettingsStoring: AnyObject, Sendable {
     var openAtLogin: Bool { get set }
     /// Last known name of each device UID, so the popover can show devices that are now disconnected.
     var knownDeviceNames: [String: String] { get set }
+    /// The language the user picked by hand in Settings (an Apple language id such as `pt-BR`).
+    /// `nil` means automatic: the app follows the language of the Mac.
+    var languageOverride: String? { get set }
 }
 
 /// Posts user notifications. The real one uses UserNotifications.

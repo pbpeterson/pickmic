@@ -34,6 +34,9 @@
 "settings.notify.detail" = "Показывает уведомление, когда микрофон игнорируется.";
 "settings.restore.title" = "Отдавать выбор macOS при выключении";
 "settings.restore.detail" = "Отдаёт выбор macOS, когда автоматический режим выключен.";
+"settings.language.title" = "Язык";
+"settings.language.detail" = "По умолчанию используется язык Mac.";
+"language.automatic" = "Автоматически";
 
 /* Notifications */
 "notification.kept.title" = "Микрофон не изменён";

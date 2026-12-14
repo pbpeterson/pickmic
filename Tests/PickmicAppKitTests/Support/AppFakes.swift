@@ -77,6 +77,7 @@ final class AppFakeSettings: SettingsStoring {
         var restoreSystemDefaultOnDisable = false
         var openAtLogin = false
         var knownDeviceNames: [String: String] = [:]
+        var languageOverride: String?
     }
 
     private let state = Mutex(State())
@@ -86,9 +87,11 @@ final class AppFakeSettings: SettingsStoring {
         automaticEnabled: Bool = true,
         notifyOnSwitch: Bool = true,
         restoreSystemDefaultOnDisable: Bool = false,
-        knownDeviceNames: [String: String] = [:]
+        knownDeviceNames: [String: String] = [:],
+        languageOverride: String? = nil
     ) {
         state.withLock {
+            $0.languageOverride = languageOverride
             $0.priorityUIDs = priorityUIDs
             $0.automaticEnabled = automaticEnabled
             $0.notifyOnSwitch = notifyOnSwitch
@@ -120,6 +123,10 @@ final class AppFakeSettings: SettingsStoring {
     var knownDeviceNames: [String: String] {
         get { state.withLock { $0.knownDeviceNames } }
         set { state.withLock { $0.knownDeviceNames = newValue } }
+    }
+    var languageOverride: String? {
+        get { state.withLock { $0.languageOverride } }
+        set { state.withLock { $0.languageOverride = newValue } }
     }
 }
 

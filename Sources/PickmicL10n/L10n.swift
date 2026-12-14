@@ -1,4 +1,5 @@
 import Foundation
+import Synchronization
 
 /// Every user-visible text of Pickmic. The source language is Portuguese (Brazil): `pt-BR.lproj`.
 /// Add a language by adding `Resources/<id>.lproj/Localizable.strings` with ALL keys below.
@@ -7,6 +8,24 @@ public enum L10n {
     /// Arabic, Bengali and Hindi (also among the 10 most spoken, Ethnologue 2025) are postponed until a native
     /// human review exists. A Mac set to one of them uses English.
     public static let supportedLanguages = ["pt-BR", "en", "zh-Hans", "es", "fr", "ru", "id"]
+
+    /// One language the user can pick by hand. The name is written in that language and is never translated,
+    /// so it is not in the catalog.
+    public struct LanguageChoice: Sendable, Equatable, Identifiable {
+        public let id: String
+        public let nativeName: String
+    }
+
+    /// The choices of the language pop-up in Settings, in menu order. Same ids as `supportedLanguages`.
+    public static let languageChoices: [LanguageChoice] = [
+        LanguageChoice(id: "pt-BR", nativeName: "Português (Brasil)"),
+        LanguageChoice(id: "en", nativeName: "English"),
+        LanguageChoice(id: "zh-Hans", nativeName: "中文（简体）"),
+        LanguageChoice(id: "es", nativeName: "Español"),
+        LanguageChoice(id: "fr", nativeName: "Français"),
+        LanguageChoice(id: "ru", nativeName: "Русский"),
+        LanguageChoice(id: "id", nativeName: "Bahasa Indonesia"),
+    ]
 
     /// Name of the SwiftPM resource bundle that holds the `.lproj` folders.
     static let resourceBundleName = "Pickmic_PickmicL10n.bundle"
@@ -44,6 +63,9 @@ public enum L10n {
         case notifyDetail = "settings.notify.detail"
         case restoreTitle = "settings.restore.title"
         case restoreDetail = "settings.restore.detail"
+        case languageTitle = "settings.language.title"
+        case languageDetail = "settings.language.detail"
+        case languageAutomatic = "language.automatic"
         // Notifications
         case notificationKeptTitle = "notification.kept.title"
         case notificationKeptBody = "notification.kept.body"
@@ -70,6 +92,9 @@ public enum L10n {
             case .generalDetail: 80
             case .loginTitle, .notifyTitle, .restoreTitle: 44
             case .loginDetail, .notifyDetail, .restoreDetail: 66
+            case .languageTitle: 30
+            case .languageDetail: 46
+            case .languageAutomatic: 16
             case .notificationKeptTitle, .notificationSwitchedTitle: 40
             case .notificationKeptBody, .notificationSwitchedBody: 100
             case .accessibilitySelected: 60
@@ -94,6 +119,11 @@ public enum L10n {
             case .priorityDetail, .generalDetail: Box(width: 512, fontSize: 12, weight: .regular)
             case .loginTitle, .notifyTitle, .restoreTitle: Box(width: 426, fontSize: 13, weight: .regular)
             case .loginDetail, .notifyDetail, .restoreDetail: Box(width: 426, fontSize: 12, weight: .regular)
+            // Figma "Language row": the text column is 294 wide (510 - 2 * 16 padding - 16 gap - 168 pop-up).
+            case .languageTitle: Box(width: 294, fontSize: 13, weight: .regular)
+            case .languageDetail: Box(width: 294, fontSize: 12, weight: .regular)
+            // Figma "Pop-up button" / Label: 122 wide, Label/L.
+            case .languageAutomatic: Box(width: 122, fontSize: 13, weight: .medium)
             case .notificationKeptTitle, .notificationSwitchedTitle: Box(width: 288, fontSize: 13, weight: .semibold)
             case .notificationKeptBody, .notificationSwitchedBody: Box(width: 288, fontSize: 12, weight: .regular, lines: 2)
             case .accessibilitySelected, .accessibilityOn, .accessibilityOff: nil
@@ -130,6 +160,9 @@ public enum L10n {
             case .notifyDetail: "Help text of that setting."
             case .restoreTitle: "Setting name: when automatic mode is turned off, give the choice back to macOS."
             case .restoreDetail: "Help text of that setting."
+            case .languageTitle: "Setting name: the language of the app. A pop-up button sits on the right of it."
+            case .languageDetail: "Help text of that setting. The default choice is 'Automatic', which follows the language of the Mac."
+            case .languageAutomatic: "Value of the language pop-up when the app follows the language of the Mac. It is also the first item of the language menu. Short: it sits in a 122 pt label."
             case .notificationKeptTitle: "Notification title: a new device connected but the app kept the current microphone."
             case .notificationKeptBody: "Notification body. %1$@ = name of the new device that was ignored, %2$@ = name of the microphone that stays. Keep both placeholders; you may reorder them."
             case .notificationSwitchedTitle: "Notification title: the app changed the microphone."
@@ -155,11 +188,50 @@ public enum L10n {
 
     // MARK: Lookup
 
-    /// The language the app uses now: the first language of the Mac that the app has, else English.
-    public static let currentLanguage: String = resolveLanguage(
+    /// The language of the Mac as the app sees it: the first language of the Mac that the app has, else English.
+    public static let macLanguage: String = resolveLanguage(
         preferred: Locale.preferredLanguages,
         available: supportedLanguages.filter { bundle(for: $0) != nil }
     )
+
+    /// The language the user picked by hand, shared by the whole process. `nil` means automatic.
+    private static let manualLanguage = Mutex<String?>(nil)
+
+    /// A language forced for one task and its child tasks. Tests use it to read texts in a fixed language
+    /// without touching the process-wide choice.
+    @TaskLocal private static var taskLanguage: String?
+
+    /// The language the user picked by hand, or `nil` when the app follows the Mac.
+    public static var overrideLanguage: String? { manualLanguage.withLock { $0 } }
+
+    /// Sets the language picked by hand. `nil` goes back to automatic (the language of the Mac).
+    /// An id the app does not ship is ignored and counts as automatic. Applies at once, with no restart.
+    public static func setOverride(_ language: String?) {
+        let valid = language.flatMap { supportedLanguages.contains($0) ? $0 : nil }
+        manualLanguage.withLock { $0 = valid }
+    }
+
+    /// The language the app uses now. Priority: the language forced for this task, then the language
+    /// picked by hand, then the language of the Mac.
+    public static var currentLanguage: String {
+        taskLanguage ?? overrideLanguage ?? macLanguage
+    }
+
+    /// Runs `operation` with `language` forced for the current task. It wins over every other choice.
+    /// An unknown id is ignored: the operation runs with the current language.
+    public static func withLanguage<R>(_ language: String, _ operation: () throws -> R) rethrows -> R {
+        guard supportedLanguages.contains(language) else { return try operation() }
+        return try $taskLanguage.withValue(language, operation: operation)
+    }
+
+    /// Async version of `withLanguage(_:_:)`. Child tasks keep the forced language.
+    public nonisolated(nonsending) static func withLanguage<R>(
+        _ language: String,
+        _ operation: nonisolated(nonsending) () async throws -> R
+    ) async rethrows -> R {
+        guard supportedLanguages.contains(language) else { return try await operation() }
+        return try await $taskLanguage.withValue(language, operation: operation)
+    }
 
     /// The localized text for `key` in the language of the Mac. Falls back to English, then to Portuguese,
     /// so a key never shows its raw name.

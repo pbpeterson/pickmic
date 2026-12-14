@@ -34,6 +34,9 @@
 "settings.notify.detail" = "Shows a notification when a microphone is ignored.";
 "settings.restore.title" = "Restore Default When Off";
 "settings.restore.detail" = "Gives the choice back to macOS when Automatic is off.";
+"settings.language.title" = "Language";
+"settings.language.detail" = "Uses the Mac language by default.";
+"language.automatic" = "Automatic";
 
 /* Notifications */
 "notification.kept.title" = "Microphone Kept";

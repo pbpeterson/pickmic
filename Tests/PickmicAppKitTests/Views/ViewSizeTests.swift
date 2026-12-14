@@ -3,6 +3,7 @@ import SwiftUI
 import Testing
 import PickmicCore
 import PickmicDesign
+import PickmicL10n
 @testable import PickmicAppKit
 
 /// Measured sizes against the Figma "Telas" snapshot.
@@ -14,7 +15,9 @@ import PickmicDesign
     static let figmaPopoverHeights: [String: CGFloat] = ["31:272": 312, "31:364": 312, "31:447": 312]
     static let figmaPopoverWidth: CGFloat = 320
     static let figmaSettingsWindowWidth: CGFloat = 560
-    static let figmaSettingsContentHeight: CGFloat = 516
+    /// 516 before the language row, plus the new first row of "Geral": 56 pt row + 1 pt divider
+    /// (Figma "3 - Idiomas", "List group" 227 = 4 * 56 + 3 * 1).
+    static let figmaSettingsContentHeight: CGFloat = 516 + 56 + 1
 
     private func makeModel(
         connected: [AudioDevice], defaultUID: String, automatic: Bool = true
@@ -92,6 +95,37 @@ import PickmicDesign
             model: makeModel(connected: [AppFixture.builtIn, AppFixture.airpods, AppFixture.webcam], defaultUID: "builtin")
         ))
         #expect(a == b)
+    }
+
+    @Test(arguments: ["pt-BR", "ru", "zh-Hans", "en"])
+    func settingsSizeDoesNotDependOnTheTextLanguage(_ language: String) {
+        // The language is forced for this task only, so parallel tests keep their own language.
+        let model = makeModel(connected: [AppFixture.builtIn, AppFixture.airpods], defaultUID: "builtin")
+        let reference = L10n.withLanguage("pt-BR") { fittingSize(of: SettingsView(model: model)) }
+        let size = L10n.withLanguage(language) { fittingSize(of: SettingsView(model: model)) }
+        #expect(size == reference)
+        #expect(size.height == Self.figmaSettingsContentHeight)
+    }
+
+    @Test func popoverSizeDoesNotDependOnTheTextLanguage() {
+        let model = makeModel(connected: [AppFixture.builtIn, AppFixture.airpods], defaultUID: "builtin")
+        let reference = L10n.withLanguage("pt-BR") { popoverSize(model) }
+        for language in ["ru", "zh-Hans", "en", "id"] {
+            #expect(L10n.withLanguage(language) { popoverSize(model) } == reference, "\(language)")
+        }
+    }
+
+    @Test(arguments: ["pt-BR", "ru", "zh-Hans"])
+    func languageRowKeepsItsBoxesInEveryLanguage(_ language: String) {
+        let size = L10n.withLanguage(language) {
+            fittingSize(of: PopUpPickerRow(
+                title: L10n.string(.languageTitle), detail: L10n.string(.languageDetail),
+                automaticTitle: L10n.string(.languageAutomatic),
+                options: L10n.languageChoices.map { .init(id: $0.id, title: $0.nativeName) },
+                selection: .constant(nil)
+            ).frame(width: PK.Size.settingsContentWidth))
+        }
+        #expect(size == CGSize(width: PK.Size.settingsContentWidth, height: PK.Size.settingRowHeight))
     }
 
     @Test func logoIsTheFigmaSize() {

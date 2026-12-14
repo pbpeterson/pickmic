@@ -34,6 +34,9 @@
 "settings.notify.detail" = "忽略麦克风时显示通知。";
 "settings.restore.title" = "关闭时恢复默认";
 "settings.restore.detail" = "自动选择关闭后，将选择权交还给 macOS。";
+"settings.language.title" = "语言";
+"settings.language.detail" = "默认使用 Mac 的语言。";
+"language.automatic" = "自动";
 
 /* Notifications */
 "notification.kept.title" = "已保留麦克风";

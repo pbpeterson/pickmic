@@ -34,6 +34,9 @@
 "settings.notify.detail" = "Affiche une notification quand un microphone est ignoré.";
 "settings.restore.title" = "Laisser macOS choisir à la désactivation";
 "settings.restore.detail" = "Rend le choix à macOS quand le mode automatique est désactivé.";
+"settings.language.title" = "Langue";
+"settings.language.detail" = "Utilise par défaut la langue du Mac.";
+"language.automatic" = "Automatique";
 
 /* Notifications */
 "notification.kept.title" = "Microphone conservé";

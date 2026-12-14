@@ -39,6 +39,13 @@ public struct SettingsView: View {
 
             SectionTitle(L10n.string(.generalTitle), detail: L10n.string(.generalDetail))
             ListGroup {
+                PopUpPickerRow(
+                    title: L10n.string(.languageTitle),
+                    detail: L10n.string(.languageDetail),
+                    automaticTitle: L10n.string(.languageAutomatic),
+                    options: L10n.languageChoices.map { .init(id: $0.id, title: $0.nativeName) },
+                    selection: Binding(get: { model.language }, set: { model.setLanguage($0) })
+                )
                 SettingRow(
                     title: L10n.string(.loginTitle),
                     detail: L10n.string(.loginDetail),
@@ -56,6 +63,8 @@ public struct SettingsView: View {
                 )
             }
         }
+        // A new identity after a language change draws every text again in the new language.
+        .id(model.languageRevision)
         .padding(.horizontal, PK.Space.s6)
         .padding(.top, TitleBarInset.top(nativeTitleBar: nativeTitleBar.wrappedValue))
         .padding(.bottom, PK.Space.s6)

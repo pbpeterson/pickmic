@@ -19,6 +19,25 @@ struct UserDefaultsSettingsStoreTests {
         #expect(store.restoreSystemDefaultOnDisable == false)
         #expect(store.openAtLogin == false)
         #expect(store.knownDeviceNames == [:])
+        #expect(store.languageOverride == nil)
+    }
+
+    @Test func languageOverridePersistsAcrossInstances() {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        UserDefaultsSettingsStore(defaults: defaults).languageOverride = "ru"
+        #expect(UserDefaultsSettingsStore(defaults: defaults).languageOverride == "ru")
+        #expect(defaults.string(forKey: "pickmic.language") == "ru")
+    }
+
+    @Test func settingTheLanguageOverrideToNilRemovesTheKey() {
+        let (defaults, suite) = makeDefaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = UserDefaultsSettingsStore(defaults: defaults)
+        store.languageOverride = "en"
+        store.languageOverride = nil
+        #expect(store.languageOverride == nil)
+        #expect(defaults.object(forKey: "pickmic.language") == nil)
     }
 
     @Test func valuesPersistAcrossInstances() {

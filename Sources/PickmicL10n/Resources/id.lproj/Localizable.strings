@@ -34,6 +34,9 @@
 "settings.notify.detail" = "Menampilkan notifikasi saat mikrofon diabaikan.";
 "settings.restore.title" = "Kembalikan ke default saat nonaktif";
 "settings.restore.detail" = "Mengembalikan pilihan ke macOS saat mode otomatis nonaktif.";
+"settings.language.title" = "Bahasa";
+"settings.language.detail" = "Secara default, memakai bahasa Mac.";
+"language.automatic" = "Otomatis";
 
 /* Notifications */
 "notification.kept.title" = "Mikrofon dipertahankan";
