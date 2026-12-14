@@ -1,4 +1,5 @@
 import Foundation
+import PickmicL10n
 import Testing
 
 private func repoRoot(from file: String = #filePath) -> URL {
@@ -34,17 +35,38 @@ struct BundlePackagingTests {
         #expect(plist["NSHumanReadableCopyright"] as? String == "Pickmic")
     }
 
+    @Test func infoPlistDeclaresEnglishAsTheDefaultRegionAndTheSevenLanguages() throws {
+        let plist = try readPlist(repoRoot().appendingPathComponent("Resources/Info.plist"))
+        // English is the fallback for system texts when the Mac language is not one of ours.
+        #expect(plist["CFBundleDevelopmentRegion"] as? String == "en")
+        let languages = try #require(plist["CFBundleLocalizations"] as? [String])
+        #expect(Set(languages) == Set(L10n.supportedLanguages))
+        #expect(languages.count == 7)
+    }
+
     @Test func makeAppScriptBuildsSignedBundle() throws {
         let root = repoRoot()
         let out = FileManager.default.temporaryDirectory
             .appendingPathComponent("pickmic-make-app-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: out) }
 
+        // A fake build folder: the executable and, next to it, the SwiftPM resource bundle with texts.
+        let build = FileManager.default.temporaryDirectory
+            .appendingPathComponent("pickmic-build-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: build) }
+        let resourceBundle = build.appendingPathComponent("Pickmic_PickmicL10n.bundle")
+        try FileManager.default.createDirectory(
+            at: resourceBundle.appendingPathComponent("en.lproj"), withIntermediateDirectories: true)
+        try "\"popover.item.quit\" = \"Quit Pickmic\";\n".write(
+            to: resourceBundle.appendingPathComponent("en.lproj/Localizable.strings"), atomically: true, encoding: .utf8)
+        let fakeBinary = build.appendingPathComponent("Pickmic")
+        try FileManager.default.copyItem(at: URL(fileURLWithPath: "/bin/echo"), to: fakeBinary)
+
         let process = Process()
         process.executableURL = URL(fileURLWithPath: "/bin/sh")
         process.arguments = [
             root.appendingPathComponent("scripts/make-app.sh").path,
-            "--out", out.path, "--binary", "/bin/echo",
+            "--out", out.path, "--binary", fakeBinary.path,
         ]
         let pipe = Pipe()
         process.standardOutput = pipe
@@ -61,6 +83,16 @@ struct BundlePackagingTests {
         let plist = try readPlist(app.appendingPathComponent("Contents/Info.plist"))
         #expect(plist["CFBundleIdentifier"] as? String == "app.pickmic.Pickmic")
         #expect(plist["LSUIElement"] as? Bool == true)
+
+        // The texts travel with the app, in Contents/Resources (where L10n looks for them).
+        #expect(fm.fileExists(atPath: app.appendingPathComponent(
+            "Contents/Resources/Pickmic_PickmicL10n.bundle/en.lproj/Localizable.strings").path))
+        // Each language has a folder in the app itself, so macOS translates its own words (menus, "Settings").
+        for language in L10n.supportedLanguages {
+            let strings = app.appendingPathComponent("Contents/Resources/\(language).lproj/InfoPlist.strings")
+            let text = try String(contentsOf: strings, encoding: .utf8)
+            #expect(text.contains("CFBundleName"), "\(language): InfoPlist.strings is missing")
+        }
 
         let verify = Process()
         verify.executableURL = URL(fileURLWithPath: "/usr/bin/codesign")

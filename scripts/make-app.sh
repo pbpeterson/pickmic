@@ -45,6 +45,22 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BINARY" "$APP/Contents/MacOS/Pickmic"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
 
+# The app texts: SwiftPM puts them in a resource bundle next to the executable. The app looks for it
+# in Contents/Resources.
+BIN_DIR="$(dirname "$BINARY")"
+for bundle in "$BIN_DIR"/Pickmic_*.bundle; do
+    [ -d "$bundle" ] && cp -R "$bundle" "$APP/Contents/Resources/"
+done
+
+# One folder per language in the app itself, so macOS also translates its own words (menus, "Settings").
+index=0
+while language="$(plutil -extract "CFBundleLocalizations.$index" raw -o - "$APP/Contents/Info.plist" 2>/dev/null)"; do
+    mkdir -p "$APP/Contents/Resources/$language.lproj"
+    printf 'CFBundleName = "Pickmic";\nCFBundleDisplayName = "Pickmic";\n' \
+        > "$APP/Contents/Resources/$language.lproj/InfoPlist.strings"
+    index=$((index + 1))
+done
+
 codesign --force --sign - "$APP"
 plutil -lint "$APP/Contents/Info.plist"
 codesign --verify --strict "$APP"

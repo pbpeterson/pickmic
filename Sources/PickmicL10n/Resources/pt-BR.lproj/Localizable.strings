@@ -1,0 +1,47 @@
+/* Pickmic - Portuguese (Brazil). SOURCE language: every other language is translated from this file. */
+
+/* Popover */
+"popover.automatic.title" = "Automático";
+"popover.automatic.hint.on" = "Evita microfones ruins";
+"popover.automatic.hint.off" = "O macOS escolhe o microfone";
+"popover.section.microphone" = "Microfone";
+"popover.item.settings" = "Ajustes do Pickmic…";
+"popover.item.sound" = "Ajustes de Som…";
+"popover.item.quit" = "Sair do Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "Microfone integrado";
+"device.subtitle.bluetooth" = "Bluetooth";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "Microfone";
+"device.subtitle.inuse.best" = "Em uso · melhor qualidade";
+"device.subtitle.inuse.system" = "Em uso · escolhido pelo macOS";
+"device.subtitle.ignored" = "Conectado · ignorado";
+"device.subtitle.disconnected" = "Desconectado";
+
+/* Badges */
+"badge.connected" = "Conectado";
+"badge.disconnected" = "Desconectado";
+
+/* Settings window */
+"settings.priority.title" = "Prioridade do microfone";
+"settings.priority.detail" = "O Pickmic usa o primeiro microfone conectado da lista. Arraste para mudar a ordem.";
+"settings.general.title" = "Geral";
+"settings.general.detail" = "Como o Pickmic se comporta no dia a dia.";
+"settings.login.title" = "Abrir ao iniciar sessão";
+"settings.login.detail" = "O Pickmic começa junto com o Mac.";
+"settings.notify.title" = "Avisar quando trocar";
+"settings.notify.detail" = "Mostra uma notificação ao ignorar um microfone.";
+"settings.restore.title" = "Voltar ao padrão ao desligar";
+"settings.restore.detail" = "Devolve a escolha ao macOS quando o automático está desligado.";
+
+/* Notifications */
+"notification.kept.title" = "Microfone mantido";
+"notification.kept.body" = "%1$@ conectado. Mantendo %2$@ como entrada.";
+"notification.switched.title" = "Microfone trocado";
+"notification.switched.body" = "Usando %1$@ como entrada.";
+
+/* Accessibility */
+"accessibility.selected" = "Selecionado, %1$@";
+"accessibility.on" = "Ligado";
+"accessibility.off" = "Desligado";

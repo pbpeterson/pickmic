@@ -1,0 +1,47 @@
+/* Pickmic - French (fr). Translated from the Brazilian Portuguese source. */
+
+/* Popover */
+"popover.automatic.title" = "Automatique";
+"popover.automatic.hint.on" = "Évite les mauvais microphones";
+"popover.automatic.hint.off" = "macOS choisit le microphone";
+"popover.section.microphone" = "Microphone";
+"popover.item.settings" = "Réglages de Pickmic…";
+"popover.item.sound" = "Réglages du son…";
+"popover.item.quit" = "Quitter Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "Microphone intégré";
+"device.subtitle.bluetooth" = "Bluetooth";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "Microphone";
+"device.subtitle.inuse.best" = "Utilisé · meilleure qualité";
+"device.subtitle.inuse.system" = "Utilisé · choisi par macOS";
+"device.subtitle.ignored" = "Connecté · ignoré";
+"device.subtitle.disconnected" = "Déconnecté";
+
+/* Badges */
+"badge.connected" = "Connecté";
+"badge.disconnected" = "Déconnecté";
+
+/* Settings window */
+"settings.priority.title" = "Priorité des microphones";
+"settings.priority.detail" = "Le premier microphone connecté de la liste est utilisé. Glissez pour changer l’ordre.";
+"settings.general.title" = "Général";
+"settings.general.detail" = "Comment Pickmic se comporte au quotidien.";
+"settings.login.title" = "Ouvrir à l’ouverture de session";
+"settings.login.detail" = "Pickmic se lance en même temps que le Mac.";
+"settings.notify.title" = "Prévenir lors d’un changement";
+"settings.notify.detail" = "Affiche une notification quand un microphone est ignoré.";
+"settings.restore.title" = "Laisser macOS choisir à la désactivation";
+"settings.restore.detail" = "Rend le choix à macOS quand le mode automatique est désactivé.";
+
+/* Notifications */
+"notification.kept.title" = "Microphone conservé";
+"notification.kept.body" = "%1$@ connecté. %2$@ reste l’entrée utilisée.";
+"notification.switched.title" = "Microphone changé";
+"notification.switched.body" = "%1$@ est maintenant l’entrée utilisée.";
+
+/* Accessibility */
+"accessibility.selected" = "Sélectionné, %1$@";
+"accessibility.on" = "Activé";
+"accessibility.off" = "Désactivé";

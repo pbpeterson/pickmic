@@ -1,0 +1,47 @@
+/* Pickmic - Spanish (neutral international). Translated from the pt-BR source file. */
+
+/* Popover */
+"popover.automatic.title" = "Automático";
+"popover.automatic.hint.on" = "Evita micrófonos de mala calidad";
+"popover.automatic.hint.off" = "macOS elige el micrófono";
+"popover.section.microphone" = "Micrófono";
+"popover.item.settings" = "Ajustes de Pickmic…";
+"popover.item.sound" = "Ajustes de sonido…";
+"popover.item.quit" = "Salir de Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "Micrófono integrado";
+"device.subtitle.bluetooth" = "Bluetooth";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "Micrófono";
+"device.subtitle.inuse.best" = "En uso · mejor calidad";
+"device.subtitle.inuse.system" = "En uso · elegido por macOS";
+"device.subtitle.ignored" = "Conectado · ignorado";
+"device.subtitle.disconnected" = "Desconectado";
+
+/* Badges */
+"badge.connected" = "Conectado";
+"badge.disconnected" = "Desconectado";
+
+/* Settings window */
+"settings.priority.title" = "Prioridad del micrófono";
+"settings.priority.detail" = "Se usa el primer micrófono conectado de la lista. Arrastra para cambiar el orden.";
+"settings.general.title" = "General";
+"settings.general.detail" = "Cómo se comporta Pickmic en el día a día.";
+"settings.login.title" = "Abrir al iniciar sesión";
+"settings.login.detail" = "Pickmic se inicia junto con el Mac.";
+"settings.notify.title" = "Avisar al cambiar";
+"settings.notify.detail" = "Muestra una notificación al ignorar un micrófono.";
+"settings.restore.title" = "Volver al predeterminado al desactivar";
+"settings.restore.detail" = "Devuelve la elección a macOS con el modo automático desactivado.";
+
+/* Notifications */
+"notification.kept.title" = "Micrófono mantenido";
+"notification.kept.body" = "%1$@ conectado. Se mantiene %2$@ como entrada.";
+"notification.switched.title" = "Micrófono cambiado";
+"notification.switched.body" = "Se usa %1$@ como entrada.";
+
+/* Accessibility */
+"accessibility.selected" = "Seleccionado, %1$@";
+"accessibility.on" = "Activado";
+"accessibility.off" = "Desactivado";

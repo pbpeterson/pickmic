@@ -1,0 +1,47 @@
+/* Pickmic - Russian (ru). Translated from the Brazilian Portuguese source. */
+
+/* Popover */
+"popover.automatic.title" = "Автоматически";
+"popover.automatic.hint.on" = "Избегает плохих микрофонов";
+"popover.automatic.hint.off" = "macOS выбирает микрофон";
+"popover.section.microphone" = "Микрофон";
+"popover.item.settings" = "Настройки Pickmic…";
+"popover.item.sound" = "Настройки звука…";
+"popover.item.quit" = "Завершить Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "Встроенный микрофон";
+"device.subtitle.bluetooth" = "Bluetooth";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "Микрофон";
+"device.subtitle.inuse.best" = "Используется · лучшее качество";
+"device.subtitle.inuse.system" = "Используется · выбор macOS";
+"device.subtitle.ignored" = "Подключено · игнорируется";
+"device.subtitle.disconnected" = "Не подключено";
+
+/* Badges */
+"badge.connected" = "Подключено";
+"badge.disconnected" = "Не подключено";
+
+/* Settings window */
+"settings.priority.title" = "Приоритет микрофонов";
+"settings.priority.detail" = "Используется первый подключённый микрофон. Перетащите для смены порядка.";
+"settings.general.title" = "Основные";
+"settings.general.detail" = "Как Pickmic работает изо дня в день.";
+"settings.login.title" = "Открывать при входе";
+"settings.login.detail" = "Pickmic запускается вместе с Mac.";
+"settings.notify.title" = "Уведомлять о смене";
+"settings.notify.detail" = "Показывает уведомление, когда микрофон игнорируется.";
+"settings.restore.title" = "Отдавать выбор macOS при выключении";
+"settings.restore.detail" = "Отдаёт выбор macOS, когда автоматический режим выключен.";
+
+/* Notifications */
+"notification.kept.title" = "Микрофон не изменён";
+"notification.kept.body" = "Подключено: %1$@. Остаётся вход: %2$@.";
+"notification.switched.title" = "Микрофон изменён";
+"notification.switched.body" = "Теперь вход: %1$@.";
+
+/* Accessibility */
+"accessibility.selected" = "Выбрано, %1$@";
+"accessibility.on" = "Включено";
+"accessibility.off" = "Выключено";

@@ -1,0 +1,47 @@
+/* Pickmic - Indonesian (id). Translated from the Brazilian Portuguese source. */
+
+/* Popover */
+"popover.automatic.title" = "Otomatis";
+"popover.automatic.hint.on" = "Menghindari mikrofon yang buruk";
+"popover.automatic.hint.off" = "macOS memilih mikrofon";
+"popover.section.microphone" = "Mikrofon";
+"popover.item.settings" = "Pengaturan Pickmic…";
+"popover.item.sound" = "Pengaturan Suara…";
+"popover.item.quit" = "Keluar dari Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "Mikrofon bawaan";
+"device.subtitle.bluetooth" = "Bluetooth";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "Mikrofon";
+"device.subtitle.inuse.best" = "Digunakan · kualitas terbaik";
+"device.subtitle.inuse.system" = "Digunakan · dipilih macOS";
+"device.subtitle.ignored" = "Terhubung · diabaikan";
+"device.subtitle.disconnected" = "Tidak terhubung";
+
+/* Badges */
+"badge.connected" = "Terhubung";
+"badge.disconnected" = "Tidak terhubung";
+
+/* Settings window */
+"settings.priority.title" = "Prioritas mikrofon";
+"settings.priority.detail" = "Mikrofon pertama yang terhubung akan digunakan. Seret untuk mengubah urutan.";
+"settings.general.title" = "Umum";
+"settings.general.detail" = "Cara kerja Pickmic sehari-hari.";
+"settings.login.title" = "Buka saat Login";
+"settings.login.detail" = "Pickmic dibuka bersamaan dengan Mac.";
+"settings.notify.title" = "Beri tahu saat berganti";
+"settings.notify.detail" = "Menampilkan notifikasi saat mikrofon diabaikan.";
+"settings.restore.title" = "Kembalikan ke default saat nonaktif";
+"settings.restore.detail" = "Mengembalikan pilihan ke macOS saat mode otomatis nonaktif.";
+
+/* Notifications */
+"notification.kept.title" = "Mikrofon dipertahankan";
+"notification.kept.body" = "%1$@ terhubung. %2$@ tetap menjadi input.";
+"notification.switched.title" = "Mikrofon diganti";
+"notification.switched.body" = "%1$@ kini menjadi input.";
+
+/* Accessibility */
+"accessibility.selected" = "Dipilih, %1$@";
+"accessibility.on" = "Aktif";
+"accessibility.off" = "Nonaktif";

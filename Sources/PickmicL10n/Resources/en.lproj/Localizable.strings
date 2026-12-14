@@ -1,0 +1,47 @@
+/* Pickmic - English (US). Translated from the Portuguese (Brazil) source file. */
+
+/* Popover */
+"popover.automatic.title" = "Automatic";
+"popover.automatic.hint.on" = "Avoids poor microphones";
+"popover.automatic.hint.off" = "macOS chooses the microphone";
+"popover.section.microphone" = "Microphone";
+"popover.item.settings" = "Pickmic Settings…";
+"popover.item.sound" = "Sound Settings…";
+"popover.item.quit" = "Quit Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "Built-in microphone";
+"device.subtitle.bluetooth" = "Bluetooth";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "Microphone";
+"device.subtitle.inuse.best" = "In use · best quality";
+"device.subtitle.inuse.system" = "In use · chosen by macOS";
+"device.subtitle.ignored" = "Connected · ignored";
+"device.subtitle.disconnected" = "Disconnected";
+
+/* Badges */
+"badge.connected" = "Connected";
+"badge.disconnected" = "Disconnected";
+
+/* Settings window */
+"settings.priority.title" = "Microphone Priority";
+"settings.priority.detail" = "Pickmic uses the first connected microphone in the list. Drag to change the order.";
+"settings.general.title" = "General";
+"settings.general.detail" = "How Pickmic behaves day to day.";
+"settings.login.title" = "Open at Login";
+"settings.login.detail" = "Pickmic opens when you log in to your Mac.";
+"settings.notify.title" = "Notify When Switching";
+"settings.notify.detail" = "Shows a notification when a microphone is ignored.";
+"settings.restore.title" = "Restore Default When Off";
+"settings.restore.detail" = "Gives the choice back to macOS when Automatic is off.";
+
+/* Notifications */
+"notification.kept.title" = "Microphone Kept";
+"notification.kept.body" = "%1$@ connected. Keeping %2$@ as the input.";
+"notification.switched.title" = "Microphone Switched";
+"notification.switched.body" = "Now using %1$@ as the input.";
+
+/* Accessibility */
+"accessibility.selected" = "Selected, %1$@";
+"accessibility.on" = "On";
+"accessibility.off" = "Off";

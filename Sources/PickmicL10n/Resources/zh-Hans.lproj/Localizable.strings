@@ -1,0 +1,47 @@
+/* Pickmic - Simplified Chinese (zh-Hans). Translated from the pt-BR source file. */
+
+/* Popover */
+"popover.automatic.title" = "自动选择";
+"popover.automatic.hint.on" = "避开音质差的麦克风";
+"popover.automatic.hint.off" = "由 macOS 选择麦克风";
+"popover.section.microphone" = "麦克风";
+"popover.item.settings" = "Pickmic 设置…";
+"popover.item.sound" = "声音设置…";
+"popover.item.quit" = "退出 Pickmic";
+
+/* Device subtitles */
+"device.subtitle.builtin" = "内置麦克风";
+"device.subtitle.bluetooth" = "蓝牙";
+"device.subtitle.usb" = "USB";
+"device.subtitle.other" = "麦克风";
+"device.subtitle.inuse.best" = "使用中 · 音质最佳";
+"device.subtitle.inuse.system" = "使用中 · 由 macOS 选择";
+"device.subtitle.ignored" = "已连接 · 已忽略";
+"device.subtitle.disconnected" = "未连接";
+
+/* Badges */
+"badge.connected" = "已连接";
+"badge.disconnected" = "未连接";
+
+/* Settings window */
+"settings.priority.title" = "麦克风优先级";
+"settings.priority.detail" = "使用列表中第一个已连接的麦克风。拖移可更改顺序。";
+"settings.general.title" = "通用";
+"settings.general.detail" = "Pickmic 的日常使用方式。";
+"settings.login.title" = "登录时打开";
+"settings.login.detail" = "Pickmic 随 Mac 一同启动。";
+"settings.notify.title" = "切换时通知我";
+"settings.notify.detail" = "忽略麦克风时显示通知。";
+"settings.restore.title" = "关闭时恢复默认";
+"settings.restore.detail" = "自动选择关闭后，将选择权交还给 macOS。";
+
+/* Notifications */
+"notification.kept.title" = "已保留麦克风";
+"notification.kept.body" = "%1$@ 已连接。继续使用 %2$@ 作为输入。";
+"notification.switched.title" = "已切换麦克风";
+"notification.switched.body" = "正在使用 %1$@ 作为输入。";
+
+/* Accessibility */
+"accessibility.selected" = "已选择，%1$@";
+"accessibility.on" = "开";
+"accessibility.off" = "关";
