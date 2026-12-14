@@ -39,6 +39,7 @@ struct PickmicApp: App {
         )
         self.model = model
         NSApplication.shared.setActivationPolicy(.accessory)
+        AppAppearance.applyDark(to: NSApplication.shared)
         Task { await model.start() }
     }
 

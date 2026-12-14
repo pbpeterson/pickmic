@@ -103,8 +103,11 @@ public final class AppModel {
     /// Starts the engine loop and the change subscription. Call once at launch. Returns when both run.
     public func start() async {
         guard tasks.isEmpty else { return }
-        await notifier.requestAuthorizationIfNeeded()
+        // Show the devices first. The permission prompt can wait for the user for a long time,
+        // so it must never block the list or the engine.
         reload()
+        let notifier = notifier
+        tasks.append(Task { await notifier.requestAuthorizationIfNeeded() })
         let engine = engine
         // The model lives as long as the app, so a strong capture is fine here.
         tasks.append(Task { [self] in

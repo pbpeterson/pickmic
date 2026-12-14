@@ -57,5 +57,8 @@ public struct SettingsView: View {
         .padding(.bottom, PK.Space.s6)
         .frame(width: PK.Size.settingsWindowWidth, alignment: .topLeading)
         .fixedSize(horizontal: false, vertical: true)
+        // Figma color/bg/surface. The window must not take the system (possibly light) background.
+        .background(PK.Colors.bgSurface)
+        .preferredColorScheme(.dark)
     }
 }
