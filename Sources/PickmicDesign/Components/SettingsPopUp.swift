@@ -102,19 +102,7 @@ public struct PopUpPickerRow: View {
     public var body: some View {
         let value = Self.valueLabel(selection: selection.wrappedValue, automaticTitle: automaticTitle, options: options)
         HStack(spacing: PK.Space.s4) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(title)
-                    .font(PK.Text.bodyM.font)
-                    .foregroundStyle(PK.Colors.textPrimary)
-                    .lineLimit(1)
-                    .frame(height: PK.Text.bodyM.lineHeight)
-                Text(detail)
-                    .font(PK.Text.bodyS.font)
-                    .foregroundStyle(PK.Colors.textSecondary)
-                    .lineLimit(1)
-                    .frame(height: PK.Text.bodyS.lineHeight)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            SettingText(title: title, detail: detail)
             Menu {
                 Picker(automaticTitle, selection: selection) {
                     Text(automaticTitle).tag(String?.none)

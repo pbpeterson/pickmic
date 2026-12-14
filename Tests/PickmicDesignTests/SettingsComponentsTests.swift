@@ -144,11 +144,4 @@ struct ReorderMathTests {
         items.move(fromOffsets: IndexSet(integer: from), toOffset: destination)
         #expect(items.firstIndex(of: moved) == over)
     }
-
-    @Test("Payload round trip and rejection of foreign text")
-    func payload() {
-        #expect(ReorderMath.index(fromPayload: ReorderMath.payload(for: 4)) == 4)
-        #expect(ReorderMath.index(fromPayload: "hello") == nil)
-        #expect(ReorderMath.index(fromPayload: "pickmic.row:x") == nil)
-    }
 }

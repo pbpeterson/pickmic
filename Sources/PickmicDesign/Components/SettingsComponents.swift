@@ -80,19 +80,7 @@ public struct SettingRow: View {
 
     public var body: some View {
         HStack(spacing: PK.Space.s4) {
-            VStack(alignment: .leading, spacing: 0) {
-                Text(title)
-                    .font(PK.Text.bodyM.font)
-                    .foregroundStyle(PK.Colors.textPrimary)
-                    .lineLimit(1)
-                    .frame(height: PK.Text.bodyM.lineHeight)
-                Text(detail)
-                    .font(PK.Text.bodyS.font)
-                    .foregroundStyle(PK.Colors.textSecondary)
-                    .lineLimit(1)
-                    .frame(height: PK.Text.bodyS.lineHeight)
-            }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            SettingText(title: title, detail: detail)
             Toggle(title, isOn: $isOn)
                 .labelsHidden()
                 .toggleStyle(PickmicSwitchStyle())
@@ -101,6 +89,28 @@ public struct SettingRow: View {
         .padding(.horizontal, PK.Space.s4)
         .frame(maxWidth: .infinity)
         .frame(height: PK.Size.settingRowHeight)
+    }
+}
+
+/// The two text lines on the left of a setting row: a title and a detail, one line each.
+struct SettingText: View {
+    let title: String
+    let detail: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Text(title)
+                .font(PK.Text.bodyM.font)
+                .foregroundStyle(PK.Colors.textPrimary)
+                .lineLimit(1)
+                .frame(height: PK.Text.bodyM.lineHeight)
+            Text(detail)
+                .font(PK.Text.bodyS.font)
+                .foregroundStyle(PK.Colors.textSecondary)
+                .lineLimit(1)
+                .frame(height: PK.Text.bodyS.lineHeight)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }
 
