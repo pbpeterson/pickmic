@@ -1,4 +1,5 @@
 import PickmicCore
+import PickmicL10n
 
 /// Builds the user-visible notification text for a switch outcome.
 public enum NotificationContent {
@@ -9,11 +10,11 @@ public enum NotificationContent {
             return nil
         case .kept(let current, let ignored):
             return (
-                "Microfone mantido",
-                "\(ignored.name) conectado. Mantendo \(current.name) como entrada."
+                L10n.string(.notificationKeptTitle),
+                L10n.format(.notificationKeptBody, ignored.name, current.name)
             )
         case .switched(let to, _):
-            return ("Microfone trocado", "Usando \(to.name) como entrada.")
+            return (L10n.string(.notificationSwitchedTitle), L10n.format(.notificationSwitchedBody, to.name))
         }
     }
 }

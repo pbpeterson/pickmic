@@ -1,6 +1,7 @@
 import Foundation
 import Testing
 import PickmicCore
+import PickmicL10n
 @testable import PickmicAppKit
 
 // These tests drive the real `SwitchEngine`. Tests marked `needs agent-engine` fail until
@@ -47,7 +48,7 @@ import PickmicCore
         #expect(model.priorityItems.map(\.position) == [1, 2, 3])
         #expect(model.priorityItems.map(\.id) == ["builtin", "airpods", "webcam"])
         #expect(model.priorityItems.map(\.isConnected) == [true, true, false])
-        #expect(model.priorityItems.first?.subtitle == "Microfone integrado")
+        #expect(model.priorityItems.first?.subtitle == L10n.string(.subtitleBuiltIn))
     }
 
     @Test func movePriorityWritesTheFullOrder() async {
@@ -122,8 +123,8 @@ import PickmicCore
         provider.connect(AppFixture.webcam, becomesDefault: true)
         let posted = await appWaitUntil { !notifier.posts.isEmpty }
         #expect(posted)
-        #expect(notifier.posts.first?.title == "Microfone trocado")
-        #expect(notifier.posts.first?.body == "Usando MacBook Air como entrada.")
+        #expect(notifier.posts.first?.title == L10n.string(.notificationSwitchedTitle))
+        #expect(notifier.posts.first?.body == L10n.format(.notificationSwitchedBody, "MacBook Air"))
     }
 
     @Test func noNotificationWhenDisabled() async {

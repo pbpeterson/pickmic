@@ -1,5 +1,6 @@
 import Testing
 import PickmicCore
+import PickmicL10n
 @testable import PickmicAppKit
 
 @Suite struct DeviceListBuilderTests {
@@ -25,14 +26,14 @@ import PickmicCore
     @Test func figmaFrameOneAirPodsDisconnected() {
         let result = items(connected: [builtIn], defaultUID: "builtin")
         #expect(result.map(\.name) == ["MacBook Air", "AirPods de Pedro", "Webcam Logitech"])
-        #expect(result.map(\.subtitle) == ["Microfone integrado", "Desconectado", "Desconectado"])
+        #expect(result.map(\.subtitle) == [L10n.string(.subtitleBuiltIn), L10n.string(.subtitleDisconnected), L10n.string(.subtitleDisconnected)])
         #expect(result.map(\.status) == [.inUse, .disconnected, .disconnected])
     }
 
     // Figma frame 02: AirPods connected and ignored.
     @Test func figmaFrameTwoAirPodsIgnored() {
         let result = items(connected: [builtIn, airpods], defaultUID: "builtin", ignored: ["airpods"])
-        #expect(result.map(\.subtitle) == ["Em uso · melhor qualidade", "Conectado · ignorado", "Desconectado"])
+        #expect(result.map(\.subtitle) == [L10n.string(.subtitleInUseBest), L10n.string(.subtitleIgnored), L10n.string(.subtitleDisconnected)])
         #expect(result.map(\.status) == [.inUse, .connectedIgnored, .disconnected])
     }
 
@@ -41,7 +42,7 @@ import PickmicCore
         let result = items(
             connected: [builtIn, airpods], defaultUID: "airpods", priority: ["builtin"], automatic: false
         )
-        #expect(result.map(\.subtitle) == ["Microfone integrado", "Em uso · escolhido pelo macOS", "Desconectado"])
+        #expect(result.map(\.subtitle) == [L10n.string(.subtitleBuiltIn), L10n.string(.subtitleInUseSystem), L10n.string(.subtitleDisconnected)])
         #expect(result.map(\.status) == [.connected, .inUse, .disconnected])
     }
 
@@ -58,19 +59,27 @@ import PickmicCore
 
     @Test func inUseShowsTransportLabelWhenNothingIsIgnored() {
         let result = items(connected: [airpods], defaultUID: "airpods", priority: ["airpods"])
-        #expect(result.first { $0.id == "airpods" }?.subtitle == "Bluetooth")
+        #expect(result.first { $0.id == "airpods" }?.subtitle == L10n.string(.subtitleBluetooth))
     }
 
     @Test func connectedNotIgnoredShowsTransportLabel() {
         let result = items(connected: [builtIn, webcam], defaultUID: "builtin", automatic: false)
-        #expect(result.first { $0.id == "webcam" }?.subtitle == "USB")
+        #expect(result.first { $0.id == "webcam" }?.subtitle == L10n.string(.subtitleUSB))
         #expect(result.first { $0.id == "webcam" }?.status == .connected)
     }
 
     @Test func disconnectedDevicesAreListedAndKeepStatus() {
         let result = items(connected: [], defaultUID: nil)
         #expect(result.count == 3)
-        #expect(result.allSatisfy { $0.status == .disconnected && $0.subtitle == "Desconectado" })
+        #expect(result.allSatisfy { $0.status == .disconnected && $0.subtitle == L10n.string(.subtitleDisconnected) })
+    }
+
+    @Test func everyTransportLabelComesFromTheCatalog() {
+        #expect(TransportPresentation.label(for: .builtIn) == L10n.string(.subtitleBuiltIn))
+        #expect(TransportPresentation.label(for: .usb) == L10n.string(.subtitleUSB))
+        #expect(TransportPresentation.label(for: .bluetooth) == L10n.string(.subtitleBluetooth))
+        #expect(TransportPresentation.label(for: .other) == L10n.string(.subtitleOther))
+        #expect(TransportPresentation.label(for: nil) == L10n.string(.subtitleOther))
     }
 
     @Test func orderFollowsPriorityThenConnectedThenKnown() {

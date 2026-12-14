@@ -1,5 +1,6 @@
 import SwiftUI
 import PickmicDesign
+import PickmicL10n
 
 /// The menu bar popover. Figma frames 01 to 03, node "Popover" (320 wide, 8 pt padding, 1 pt border).
 /// The structure is the same in every state, so a state change never moves a box.
@@ -25,7 +26,7 @@ public struct MenuPopoverView: View {
         VStack(spacing: PK.Space.s0) {
             automaticRow
             SectionDivider()
-            SectionHeader("Microfone")
+            SectionHeader(L10n.string(.sectionMicrophone))
             ForEach(model.devices) { device in
                 DeviceRow(
                     title: device.name,
@@ -41,9 +42,9 @@ public struct MenuPopoverView: View {
                 }
             }
             SectionDivider()
-            MenuItemRow("Ajustes do Pickmic…", shortcut: "⌘,", action: openSettings)
-            MenuItemRow("Ajustes de Som…", action: openSoundSettings)
-            MenuItemRow("Sair do Pickmic", shortcut: "⌘Q", action: quit)
+            MenuItemRow(L10n.string(.menuSettings), shortcut: "⌘,", action: openSettings)
+            MenuItemRow(L10n.string(.menuSound), action: openSoundSettings)
+            MenuItemRow(L10n.string(.menuQuit), shortcut: "⌘Q", action: quit)
         }
         // The Figma frame has an inside 1 pt border on top of the 8 pt padding.
         .padding(PK.Space.s2 + PK.Size.dividerHeight)
@@ -61,18 +62,18 @@ public struct MenuPopoverView: View {
             PickmicLogo()
                 .frame(width: PK.Size.appIconInRow, height: PK.Size.appIconInRow)
             VStack(alignment: .leading, spacing: PK.Space.s0) {
-                Text("Automático")
+                Text(L10n.string(.automaticTitle))
                     .font(PK.Text.heading3.font)
                     .foregroundStyle(PK.Colors.textPrimary)
                     .frame(height: PK.Text.heading3.lineHeight)
-                Text(model.automaticEnabled ? "Evita microfones ruins" : "O macOS escolhe o microfone")
+                Text(L10n.string(model.automaticEnabled ? .automaticHintOn : .automaticHintOff))
                     .font(PK.Text.bodyXS.font)
                     .foregroundStyle(PK.Colors.textSecondary)
                     .frame(height: PK.Text.bodyXS.lineHeight)
             }
             .lineLimit(1)
             .frame(maxWidth: .infinity, alignment: .leading)
-            Toggle("Automático", isOn: $model.automaticEnabled)
+            Toggle(L10n.string(.automaticTitle), isOn: $model.automaticEnabled)
                 .labelsHidden()
                 .toggleStyle(PickmicSwitchStyle())
         }

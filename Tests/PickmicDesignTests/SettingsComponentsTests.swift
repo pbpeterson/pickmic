@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import Testing
+import PickmicL10n
 @testable import PickmicDesign
 
 // Numbers come from the Figma snapshots: "Priority row" 56, "Setting row" 56, "Switch" 38x22,
@@ -38,6 +39,14 @@ struct SettingsSizeTests {
         let size = fittingSize(row)
         #expect(size.width == 512)
         #expect(size.height == 56)
+    }
+
+    @Test("Status badge and switch texts come from the catalog")
+    func localizedTexts() {
+        #expect(PriorityRow.badgeText(isConnected: true) == L10n.string(.badgeConnected))
+        #expect(PriorityRow.badgeText(isConnected: false) == L10n.string(.badgeDisconnected))
+        #expect(PickmicSwitchStyle.accessibilityText(isOn: true) == L10n.string(.accessibilityOn))
+        #expect(PickmicSwitchStyle.accessibilityText(isOn: false) == L10n.string(.accessibilityOff))
     }
 
     @Test("Priority row stays 56 high with a very long title")

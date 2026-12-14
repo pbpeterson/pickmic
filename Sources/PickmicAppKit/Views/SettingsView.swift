@@ -1,5 +1,6 @@
 import SwiftUI
 import PickmicDesign
+import PickmicL10n
 
 /// The Settings window content. Figma frame "04 · Ajustes", node "Content":
 /// window width 560, side padding 24, bottom padding 24, gap 24. macOS draws the title bar.
@@ -15,8 +16,8 @@ public struct SettingsView: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: PK.Space.s6) {
             SectionTitle(
-                "Prioridade do microfone",
-                detail: "Usamos o primeiro microfone conectado da lista. Arraste para mudar a ordem."
+                L10n.string(.priorityTitle),
+                detail: L10n.string(.priorityDetail)
             )
             ListGroup {
                 ReorderableList(
@@ -36,21 +37,21 @@ public struct SettingsView: View {
                 )
             }
 
-            SectionTitle("Geral", detail: "Como o Pickmic se comporta no dia a dia.")
+            SectionTitle(L10n.string(.generalTitle), detail: L10n.string(.generalDetail))
             ListGroup {
                 SettingRow(
-                    title: "Abrir ao iniciar sessão",
-                    detail: "O Pickmic começa junto com o Mac.",
+                    title: L10n.string(.loginTitle),
+                    detail: L10n.string(.loginDetail),
                     isOn: $model.openAtLogin
                 )
                 SettingRow(
-                    title: "Avisar quando trocar",
-                    detail: "Mostra uma notificação ao ignorar um microfone.",
+                    title: L10n.string(.notifyTitle),
+                    detail: L10n.string(.notifyDetail),
                     isOn: $model.notifyOnSwitch
                 )
                 SettingRow(
-                    title: "Voltar ao padrão ao desligar",
-                    detail: "Devolve a escolha ao macOS quando o automático está desligado.",
+                    title: L10n.string(.restoreTitle),
+                    detail: L10n.string(.restoreDetail),
                     isOn: $model.restoreSystemDefaultOnDisable
                 )
             }

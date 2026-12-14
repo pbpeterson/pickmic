@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 import Testing
+import PickmicL10n
 @testable import PickmicDesign
 
 /// Measured sizes come from the Figma snapshot ("1 - Design System", components page).
@@ -75,7 +76,7 @@ struct MenuComponentsTests {
 
     @Test func sectionHeaderHeightIsOneLine() {
         // Figma "Section header" instance is 16 high (heading3 line height), not 28.
-        let size = measure(SectionHeader("Microfone"))
+        let size = measure(SectionHeader(L10n.string(.sectionMicrophone)))
         #expect(size == CGSize(width: 304, height: 16))
     }
 
@@ -84,15 +85,15 @@ struct MenuComponentsTests {
     @Test(arguments: [true, false])
     func menuItemRowIs28High(hover: Bool) {
         let withShortcut = measure(MenuItemRowContent(
-            title: "Ajustes do Pickmic…", shortcut: "⌘,", isHovering: hover))
+            title: L10n.string(.menuSettings), shortcut: "⌘,", isHovering: hover))
         let withoutShortcut = measure(MenuItemRowContent(
-            title: "Ajustes de Som…", shortcut: nil, isHovering: hover))
+            title: L10n.string(.menuSound), shortcut: nil, isHovering: hover))
         #expect(withShortcut == CGSize(width: 304, height: 28))
         #expect(withoutShortcut == CGSize(width: 304, height: 28))
     }
 
     @Test func menuItemRowPublicViewIs28High() {
-        let size = measure(MenuItemRow("Sair do Pickmic", shortcut: "⌘Q") {})
+        let size = measure(MenuItemRow(L10n.string(.menuQuit), shortcut: "⌘Q") {})
         #expect(size == CGSize(width: 304, height: 28))
     }
 
@@ -106,7 +107,7 @@ struct MenuComponentsTests {
 
     @Test(arguments: [StatusBadge.Style.neutral, .success, .brand])
     func badgeIs20High(style: StatusBadge.Style) {
-        let host = NSHostingView(rootView: StatusBadge("Conectado", style: style))
+        let host = NSHostingView(rootView: StatusBadge(L10n.string(.badgeConnected), style: style))
         #expect(host.fittingSize.height == 20)
         // Hug width: text width plus 2 * 8 padding, always wider than the padding alone.
         #expect(host.fittingSize.width > 16)
@@ -114,10 +115,19 @@ struct MenuComponentsTests {
 
     @Test func badgeHeightIsTheSameForAnyText() {
         let short = NSHostingView(rootView: StatusBadge("OK")).fittingSize
-        let long = NSHostingView(rootView: StatusBadge("Desconectado")).fittingSize
+        let long = NSHostingView(rootView: StatusBadge(L10n.string(.badgeDisconnected))).fittingSize
         #expect(short.height == 20)
         #expect(long.height == 20)
         #expect(long.width > short.width)
+    }
+
+    // MARK: Localized accessibility text
+
+    @Test func deviceRowAccessibilityValueUsesTheCatalog() {
+        #expect(DeviceRowContent.accessibilityText(isSelected: true, subtitle: "Zzz")
+            == L10n.format(.accessibilitySelected, "Zzz"))
+        #expect(DeviceRowContent.accessibilityText(isSelected: true, subtitle: "Zzz").contains("Zzz"))
+        #expect(DeviceRowContent.accessibilityText(isSelected: false, subtitle: "Zzz") == "Zzz")
     }
 
     // MARK: Glass

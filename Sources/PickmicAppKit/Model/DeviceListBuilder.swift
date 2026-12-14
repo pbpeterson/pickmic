@@ -1,14 +1,15 @@
 import Foundation
 import PickmicCore
+import PickmicL10n
 
 /// Texts and symbols that depend on how a device connects.
 enum TransportPresentation {
     static func label(for transport: AudioTransport?) -> String {
         switch transport {
-        case .builtIn: "Microfone integrado"
-        case .usb: "USB"
-        case .bluetooth: "Bluetooth"
-        case .other, .none: "Microfone"
+        case .builtIn: L10n.string(.subtitleBuiltIn)
+        case .usb: L10n.string(.subtitleUSB)
+        case .bluetooth: L10n.string(.subtitleBluetooth)
+        case .other, .none: L10n.string(.subtitleOther)
         }
     }
 
@@ -68,10 +69,10 @@ public enum DeviceListBuilder {
     /// Builds the popover rows.
     ///
     /// Subtitle rules:
-    /// - not connected: "Desconectado";
-    /// - in use and automatic is off: "Em uso · escolhido pelo macOS";
-    /// - in use, automatic is on and a connected device is ignored: "Em uso · melhor qualidade";
-    /// - connected and ignored: "Conectado · ignorado";
+    /// - not connected: `.subtitleDisconnected`;
+    /// - in use and automatic is off: `.subtitleInUseSystem`;
+    /// - in use, automatic is on and a connected device is ignored: `.subtitleInUseBest`;
+    /// - connected and ignored: `.subtitleIgnored`;
     /// - otherwise: the transport label.
     public static func items(
         connected: [AudioDevice],
@@ -91,21 +92,21 @@ public enum DeviceListBuilder {
             let symbol = TransportPresentation.symbol(for: entry.transport)
             let label = TransportPresentation.label(for: entry.transport)
             guard entry.isConnected else {
-                return DeviceItem(id: entry.id, name: entry.name, subtitle: "Desconectado", symbol: symbol, status: .disconnected)
+                return DeviceItem(id: entry.id, name: entry.name, subtitle: L10n.string(.subtitleDisconnected), symbol: symbol, status: .disconnected)
             }
             if entry.id == defaultUID {
                 let subtitle: String
                 if !automaticEnabled {
-                    subtitle = "Em uso · escolhido pelo macOS"
+                    subtitle = L10n.string(.subtitleInUseSystem)
                 } else if anyIgnored {
-                    subtitle = "Em uso · melhor qualidade"
+                    subtitle = L10n.string(.subtitleInUseBest)
                 } else {
                     subtitle = label
                 }
                 return DeviceItem(id: entry.id, name: entry.name, subtitle: subtitle, symbol: symbol, status: .inUse)
             }
             if ignoredUIDs.contains(entry.id) {
-                return DeviceItem(id: entry.id, name: entry.name, subtitle: "Conectado · ignorado", symbol: symbol, status: .connectedIgnored)
+                return DeviceItem(id: entry.id, name: entry.name, subtitle: L10n.string(.subtitleIgnored), symbol: symbol, status: .connectedIgnored)
             }
             return DeviceItem(id: entry.id, name: entry.name, subtitle: label, symbol: symbol, status: .connected)
         }

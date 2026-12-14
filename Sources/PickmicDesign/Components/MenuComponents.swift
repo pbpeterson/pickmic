@@ -1,4 +1,5 @@
 import SwiftUI
+import PickmicL10n
 
 // Menu (popover) components. Sizes, colors and text styles come from the Figma
 // "1 - Design System" page. Public init signatures are the contract with the app target.
@@ -58,6 +59,11 @@ struct DeviceRowContent: View {
 
     private var showsHover: Bool { isEnabled && isHovering }
 
+    /// The localized text VoiceOver reads as the value of the row.
+    static func accessibilityText(isSelected: Bool, subtitle: String) -> String {
+        isSelected ? L10n.format(.accessibilitySelected, subtitle) : subtitle
+    }
+
     private var titleColor: Color { isEnabled ? PK.Colors.textPrimary : PK.Colors.textDisabled }
     private var subtitleColor: Color { isEnabled ? PK.Colors.textSecondary : PK.Colors.textDisabled }
 
@@ -102,7 +108,7 @@ struct DeviceRowContent: View {
         .contentShape(RoundedRectangle(cornerRadius: PK.Radius.md, style: .continuous))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(title)
-        .accessibilityValue(isSelected ? "Selecionado, \(subtitle)" : subtitle)
+        .accessibilityValue(Self.accessibilityText(isSelected: isSelected, subtitle: subtitle))
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }

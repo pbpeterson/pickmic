@@ -1,4 +1,5 @@
 import SwiftUI
+import PickmicL10n
 
 /// Figma: component "Switch". 38x22 capsule, 2 pt inset, 18 pt white knob with Elevation/1 shadow.
 /// The box never changes size: only the knob offset and the fill change.
@@ -27,6 +28,11 @@ public struct PickmicSwitchStyle: ToggleStyle {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(.isToggle)
-        .accessibilityValue(configuration.isOn ? "Ligado" : "Desligado")
+        .accessibilityValue(Self.accessibilityText(isOn: configuration.isOn))
+    }
+
+    /// The localized text VoiceOver reads for the switch.
+    static func accessibilityText(isOn: Bool) -> String {
+        L10n.string(isOn ? .accessibilityOn : .accessibilityOff)
     }
 }

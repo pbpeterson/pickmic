@@ -1,4 +1,5 @@
 import SwiftUI
+import PickmicL10n
 
 // STUBS written by main to fix the public API. OWNER: agent-design-settings replaces the bodies.
 // Rule: the init signatures below are the contract. Do not change them without a REQUESTS.md note.
@@ -19,6 +20,11 @@ public struct PriorityRow: View {
     // The `@State` macro plugin is missing with only the Command Line Tools, so use the storage type directly.
     private let hoverState = State(initialValue: false)
     private var isHovering: Bool { hoverState.wrappedValue }
+
+    /// The localized text of the status badge.
+    static func badgeText(isConnected: Bool) -> String {
+        L10n.string(isConnected ? .badgeConnected : .badgeDisconnected)
+    }
 
     public var body: some View {
         HStack(spacing: PK.Space.s3) {
@@ -49,11 +55,7 @@ public struct PriorityRow: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             // needs agent-design-menu (final badge visuals)
-            if isConnected {
-                StatusBadge("Conectado", style: .success)
-            } else {
-                StatusBadge("Desconectado", style: .neutral)
-            }
+            StatusBadge(Self.badgeText(isConnected: isConnected), style: isConnected ? .success : .neutral)
         }
         .padding(.horizontal, PK.Space.s4)
         .frame(maxWidth: .infinity)
