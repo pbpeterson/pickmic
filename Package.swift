@@ -1,0 +1,27 @@
+// swift-tools-version: 6.2
+import PackageDescription
+
+let package = Package(
+    name: "Pickmic",
+    platforms: [.macOS(.v26)],
+    products: [
+        .executable(name: "Pickmic", targets: ["PickmicApp"]),
+        // Libraries are exposed so tools outside this package (for example a preview renderer) can reuse them.
+        .library(name: "PickmicCore", targets: ["PickmicCore"]),
+        .library(name: "PickmicDesign", targets: ["PickmicDesign"]),
+        .library(name: "PickmicAppKit", targets: ["PickmicAppKit"]),
+    ],
+    targets: [
+        // Pure logic: models, CoreAudio, priority policy, switch engine, settings. No UI.
+        .target(name: "PickmicCore"),
+        // Design system from Figma: tokens and SwiftUI components. No business logic.
+        .target(name: "PickmicDesign"),
+        // View models, views, system services. Testable library.
+        .target(name: "PickmicAppKit", dependencies: ["PickmicCore", "PickmicDesign"]),
+        // Thin @main entry point.
+        .executableTarget(name: "PickmicApp", dependencies: ["PickmicAppKit"]),
+        .testTarget(name: "PickmicCoreTests", dependencies: ["PickmicCore"]),
+        .testTarget(name: "PickmicDesignTests", dependencies: ["PickmicDesign"]),
+        .testTarget(name: "PickmicAppKitTests", dependencies: ["PickmicAppKit", "PickmicCore", "PickmicDesign"]),
+    ]
+)

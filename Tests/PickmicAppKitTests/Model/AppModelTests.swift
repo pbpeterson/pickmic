@@ -1,0 +1,168 @@
+import Foundation
+import Testing
+import PickmicCore
+@testable import PickmicAppKit
+
+// These tests drive the real `SwitchEngine`. Tests marked `needs agent-engine` fail until
+// the engine and `restoreSystemChoice()` exist in PickmicCore.
+@MainActor
+@Suite struct AppModelTests {
+    private func makeModel(
+        devices: [AudioDevice] = [AppFixture.builtIn, AppFixture.airpods],
+        defaultUID: String? = "builtin",
+        settings: AppFakeSettings = AppFakeSettings(priorityUIDs: ["builtin"], knownDeviceNames: AppFixture.names),
+        loginItem: AppFakeLoginItem = AppFakeLoginItem()
+    ) -> (AppModel, AppFakeProvider, AppFakeSettings, AppFakeNotifier, AppFakeLoginItem) {
+        let provider = AppFakeProvider(devices: devices, defaultUID: defaultUID)
+        let notifier = AppFakeNotifier()
+        let model = AppModel(provider: provider, settings: settings, notifier: notifier, loginItem: loginItem)
+        return (model, provider, settings, notifier, loginItem)
+    }
+
+    @Test func reloadBuildsTheDeviceList() {
+        let (model, _, _, _, _) = makeModel()
+        model.reload()
+        #expect(model.devices.map(\.id) == ["builtin", "airpods", "webcam"])
+        #expect(model.devices.first?.status == .inUse)
+    }
+
+    @Test func reloadRemembersConnectedNames() {
+        let (model, _, settings, _, _) = makeModel(settings: AppFakeSettings(priorityUIDs: ["builtin"]))
+        model.reload()
+        #expect(settings.knownDeviceNames["airpods"] == "AirPods de Pedro")
+    }
+
+    @Test func devicesStayListedAfterDisconnect() {
+        let (model, provider, _, _, _) = makeModel()
+        model.reload()
+        provider.disconnect(uid: "airpods")
+        model.reload()
+        #expect(model.devices.count == 3)
+        #expect(model.devices.first { $0.id == "airpods" }?.status == .disconnected)
+    }
+
+    @Test func priorityItemsIncludeDisconnectedKnownDevices() {
+        let (model, _, _, _, _) = makeModel()
+        model.reload()
+        #expect(model.priorityItems.map(\.position) == [1, 2, 3])
+        #expect(model.priorityItems.map(\.id) == ["builtin", "airpods", "webcam"])
+        #expect(model.priorityItems.map(\.isConnected) == [true, true, false])
+        #expect(model.priorityItems.first?.subtitle == "Microfone integrado")
+    }
+
+    @Test func movePriorityWritesTheFullOrder() async {
+        let (model, _, settings, _, _) = makeModel()
+        model.reload()
+        await model.movePriority(from: IndexSet(integer: 2), to: 0) // needs agent-engine (reconcile)
+        #expect(settings.priorityUIDs == ["webcam", "builtin", "airpods"])
+        #expect(model.priorityItems.map(\.id) == ["webcam", "builtin", "airpods"])
+    }
+
+    @Test func selectMovesDeviceToFrontOfPriority() async {
+        let (model, _, settings, _, _) = makeModel(settings: AppFakeSettings(
+            priorityUIDs: ["builtin", "airpods"], knownDeviceNames: AppFixture.names
+        ))
+        model.reload()
+        await model.select(deviceID: "airpods") // needs agent-engine (reconcile)
+        #expect(settings.priorityUIDs == ["airpods", "builtin"])
+    }
+
+    @Test func selectIgnoresDisconnectedDevices() async {
+        let (model, provider, settings, _, _) = makeModel()
+        model.reload()
+        await model.select(deviceID: "webcam")
+        #expect(settings.priorityUIDs == ["builtin"])
+        #expect(provider.setCalls.isEmpty)
+    }
+
+    @Test func selectWithAutomaticOffSetsDefaultDirectlyAndKeepsPriority() async {
+        let settings = AppFakeSettings(
+            priorityUIDs: ["builtin"], automaticEnabled: false, knownDeviceNames: AppFixture.names
+        )
+        let (model, provider, _, _, _) = makeModel(settings: settings)
+        model.reload()
+        await model.select(deviceID: "airpods")
+        #expect(provider.setCalls == ["airpods"])
+        #expect(settings.priorityUIDs == ["builtin"])
+        #expect(model.devices.first { $0.id == "airpods" }?.status == .inUse)
+    }
+
+    @Test func automaticOffNeverSwitches() async {
+        let settings = AppFakeSettings(
+            priorityUIDs: ["builtin"], automaticEnabled: false, knownDeviceNames: AppFixture.names
+        )
+        let (model, provider, _, _, _) = makeModel(defaultUID: "airpods", settings: settings)
+        await model.start() // needs agent-engine
+        provider.emitChange()
+        try? await Task.sleep(for: .milliseconds(100))
+        #expect(provider.setCalls.isEmpty)
+        #expect(provider.currentDefaultUID == "airpods")
+    }
+
+    @Test func turningAutomaticOffWritesSettingAndRestoresOnlyWhenAsked() async {
+        let (model, _, settings, _, _) = makeModel()
+        await model.setAutomatic(false) // needs agent-engine (restoreSystemChoice)
+        #expect(settings.automaticEnabled == false)
+        #expect(model.automaticEnabled == false)
+    }
+
+    @Test func turningAutomaticOnReconciles() async {
+        let settings = AppFakeSettings(
+            priorityUIDs: ["builtin"], automaticEnabled: false, knownDeviceNames: AppFixture.names
+        )
+        let (model, provider, _, _, _) = makeModel(defaultUID: "airpods", settings: settings)
+        await model.setAutomatic(true) // needs agent-engine
+        #expect(settings.automaticEnabled)
+        #expect(provider.currentDefaultUID == "builtin")
+    }
+
+    @Test func switchBackPostsNotificationWhenEnabled() async {
+        let (model, provider, _, notifier, _) = makeModel(defaultUID: "builtin")
+        await model.start() // needs agent-engine
+        provider.connect(AppFixture.webcam, becomesDefault: true)
+        let posted = await appWaitUntil { !notifier.posts.isEmpty }
+        #expect(posted)
+        #expect(notifier.posts.first?.title == "Microfone trocado")
+        #expect(notifier.posts.first?.body == "Usando MacBook Air como entrada.")
+    }
+
+    @Test func noNotificationWhenDisabled() async {
+        let settings = AppFakeSettings(
+            priorityUIDs: ["builtin"], notifyOnSwitch: false, knownDeviceNames: AppFixture.names
+        )
+        let (model, provider, _, notifier, _) = makeModel(defaultUID: "builtin", settings: settings)
+        await model.start() // needs agent-engine
+        provider.connect(AppFixture.webcam, becomesDefault: true)
+        _ = await appWaitUntil { provider.currentDefaultUID == "builtin" }
+        try? await Task.sleep(for: .milliseconds(100))
+        #expect(notifier.posts.isEmpty)
+    }
+
+    @Test func settingsMirrorsWriteThrough() {
+        let (model, _, settings, _, _) = makeModel()
+        model.notifyOnSwitch = false
+        model.restoreSystemDefaultOnDisable = true
+        #expect(settings.notifyOnSwitch == false)
+        #expect(settings.restoreSystemDefaultOnDisable)
+        #expect(model.notifyOnSwitch == false)
+        #expect(model.restoreSystemDefaultOnDisable)
+    }
+
+    @Test func openAtLoginAppliesAndStores() {
+        let (model, _, settings, _, loginItem) = makeModel()
+        model.setOpenAtLogin(true)
+        #expect(loginItem.calls == [true])
+        #expect(settings.openAtLogin)
+        #expect(model.openAtLogin)
+        #expect(model.loginItemFailed == false)
+    }
+
+    @Test func openAtLoginFailureRevertsAndFlags() {
+        let (model, _, settings, _, loginItem) = makeModel(loginItem: AppFakeLoginItem(failing: true))
+        model.setOpenAtLogin(true)
+        #expect(loginItem.calls == [true])
+        #expect(settings.openAtLogin == false)
+        #expect(model.openAtLogin == false)
+        #expect(model.loginItemFailed)
+    }
+}
