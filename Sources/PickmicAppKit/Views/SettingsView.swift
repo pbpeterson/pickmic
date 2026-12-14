@@ -5,6 +5,8 @@ import PickmicDesign
 /// window width 560, side padding 24, bottom padding 24, gap 24. macOS draws the title bar.
 public struct SettingsView: View {
     @Bindable private var model: AppModel
+    // `State` without the attribute: the Command Line Tools have no SwiftUIMacros plugin.
+    private let nativeTitleBar = State<CGFloat?>(initialValue: nil)
 
     public init(model: AppModel) {
         self.model = model
@@ -54,11 +56,13 @@ public struct SettingsView: View {
             }
         }
         .padding(.horizontal, PK.Space.s6)
+        .padding(.top, TitleBarInset.top(nativeTitleBar: nativeTitleBar.wrappedValue))
         .padding(.bottom, PK.Space.s6)
         .frame(width: PK.Size.settingsWindowWidth, alignment: .topLeading)
         .fixedSize(horizontal: false, vertical: true)
         // Figma color/bg/surface. The window must not take the system (possibly light) background.
         .background(PK.Colors.bgSurface)
+        .background(TitleBarHeightReader { nativeTitleBar.wrappedValue = $0 })
         .preferredColorScheme(.dark)
     }
 }
