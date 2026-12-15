@@ -159,8 +159,13 @@ private func hw(
             #expect(!device.id.isEmpty)
             #expect(!device.name.isEmpty)
         }
-        if let uid = try provider.defaultInputUID() {
-            #expect(devices.map(\.id).contains(uid))
+        // The default input is in the list, unless it is a device the provider hides on purpose.
+        // Example: CI machines have no microphone, and their default input is the virtual "NullAudioDevice".
+        if let uid = try provider.defaultInputUID(), !devices.map(\.id).contains(uid) {
+            let hidden = try SystemAudioHardware().allDevices().first { $0.uid == uid }
+            let hiddenTypes = [kAudioDeviceTransportTypeAggregate, kAudioDeviceTransportTypeVirtual]
+            #expect(hidden.map { hiddenTypes.contains($0.transportType) } == true,
+                    "default input \(uid) is missing from the list and is not virtual or aggregate")
         }
     }
 }
