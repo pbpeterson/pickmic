@@ -175,8 +175,18 @@ public enum L10n {
 
     /// The `.lproj` bundle of one language, or `nil`.
     public static func bundle(for language: String) -> Bundle? {
-        guard let path = bundle.path(forResource: language, ofType: "lproj") else { return nil }
-        return Bundle(path: path)
+        languageBundle(for: language, in: bundle)
+    }
+
+    /// The `.lproj` folder of `language` inside `resources`, found without regard to case.
+    /// SwiftPM 6.3 writes the folder names in lowercase (`pt-br.lproj`); SwiftPM 6.4 keeps `pt-BR.lproj`.
+    static func languageBundle(for language: String, in resources: Bundle) -> Bundle? {
+        if let path = resources.path(forResource: language, ofType: "lproj") { return Bundle(path: path) }
+        guard let root = resources.resourcePath,
+              let folders = try? FileManager.default.contentsOfDirectory(atPath: root),
+              let folder = folders.first(where: { $0.lowercased() == language.lowercased() + ".lproj" })
+        else { return nil }
+        return Bundle(path: (root as NSString).appendingPathComponent(folder))
     }
 
     // MARK: Bundle location
