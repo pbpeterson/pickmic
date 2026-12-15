@@ -7,6 +7,7 @@ import AppKit
 public enum SettingsWindowFocus {
     /// The Settings window among `windows`: a titled window that can be key and is not a panel.
     /// The popover is a panel and the menu bar icon has no title bar, so neither one matches.
+    @MainActor
     static func settingsWindow(in windows: [NSWindow]) -> NSWindow? {
         windows.first { !($0 is NSPanel) && $0.styleMask.contains(.titled) && $0.canBecomeKey }
     }

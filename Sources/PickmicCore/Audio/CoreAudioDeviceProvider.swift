@@ -44,7 +44,8 @@ struct SystemAudioHardware: AudioHardwareClient {
             mSelector: selector, mScope: scope, mElement: kAudioObjectPropertyElementMain)
     }
 
-    private func value<T>(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector, as: T.Type, initial: T) throws -> T {
+    /// Reads a plain value property. `T` must be bitwise copyable: CoreAudio writes raw bytes into it.
+    private func value<T: BitwiseCopyable>(_ object: AudioObjectID, _ selector: AudioObjectPropertySelector, as: T.Type, initial: T) throws -> T {
         var address = Self.address(selector)
         var result = initial
         var size = UInt32(MemoryLayout<T>.size)
