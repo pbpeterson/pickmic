@@ -28,8 +28,15 @@ struct BundlePackagingTests {
         #expect(plist["CFBundleDisplayName"] as? String == "Pickmic")
         #expect(plist["CFBundleExecutable"] as? String == "Pickmic")
         #expect(plist["CFBundlePackageType"] as? String == "APPL")
-        #expect(plist["CFBundleShortVersionString"] as? String == "0.1.0")
-        #expect(plist["CFBundleVersion"] as? String == "1")
+        // The version changes with each release, so only its form is checked.
+        let version = try #require(plist["CFBundleShortVersionString"] as? String)
+        #expect(version.wholeMatch(of: /\d+\.\d+\.\d+/) != nil, "not x.y.z: \(version)")
+        let build = try #require(plist["CFBundleVersion"] as? String)
+        #expect(Int(build).map { $0 >= 1 } == true, "not a positive integer: \(build)")
+        // Sparkle needs both. Without the key, no update can be verified.
+        #expect(plist["SUFeedURL"] as? String == "https://github.com/pbpeterson/pickmic/releases/latest/download/appcast.xml")
+        #expect((plist["SUPublicEDKey"] as? String).flatMap { Data(base64Encoded: $0) }?.count == 32)
+        #expect(plist["SUEnableAutomaticChecks"] == nil, "Sparkle must ask the user first")
         #expect(plist["LSMinimumSystemVersion"] as? String == "26.0")
         #expect(plist["LSUIElement"] as? Bool == true)
         #expect(plist["NSHumanReadableCopyright"] as? String == "Pickmic")
