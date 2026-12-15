@@ -87,6 +87,35 @@ import PickmicL10n
         #expect(size.width - 2 * PK.Space.s6 == PK.Size.settingsContentWidth)
     }
 
+    /// The "Atualizações" section adds a 24 pt gap, a 40 pt section title, a 24 pt gap and a list group
+    /// of 2 * 56 + 1 = 113 pt. Figma frame "12 · Ajustes · atualizações": window 570 -> 771 (+201).
+    static let figmaUpdatesSectionHeight: CGFloat = 24 + 40 + 24 + 113
+
+    private func makeModelWithUpdater(lastCheck: Date? = nil) -> AppModel {
+        let model = AppModel(
+            provider: AppFakeProvider(devices: [AppFixture.builtIn, AppFixture.airpods], defaultUID: "builtin"),
+            settings: AppFakeSettings(priorityUIDs: ["builtin"], knownDeviceNames: AppFixture.names),
+            notifier: AppFakeNotifier(), loginItem: AppFakeLoginItem(),
+            updater: AppFakeUpdater(lastCheck: lastCheck), appVersion: "0.1.0"
+        )
+        model.reload()
+        return model
+    }
+
+    @Test func updatesSectionGrowsTheWindowByTheFigmaDifference() {
+        #expect(Self.figmaUpdatesSectionHeight == 201)
+        let size = fittingSize(of: SettingsView(model: makeModelWithUpdater()))
+        #expect(size.width == Self.figmaSettingsWindowWidth)
+        #expect(size.height == Self.figmaSettingsContentHeight + Self.figmaUpdatesSectionHeight)
+    }
+
+    @Test(arguments: L10n.supportedLanguages)
+    func updatesSectionSizeDoesNotDependOnTheTextLanguage(_ language: String) {
+        let model = makeModelWithUpdater(lastCheck: Date())
+        let size = L10n.withLanguage(language) { fittingSize(of: SettingsView(model: model)) }
+        #expect(size.height == Self.figmaSettingsContentHeight + Self.figmaUpdatesSectionHeight, "\(language)")
+    }
+
     @Test func settingsHeightDoesNotDependOnConnections() {
         let a = fittingSize(of: SettingsView(
             model: makeModel(connected: [AppFixture.builtIn], defaultUID: "builtin")

@@ -37,6 +37,14 @@
 "settings.language.title" = "Bahasa";
 "settings.language.detail" = "Secara default, memakai bahasa Mac.";
 "language.automatic" = "Otomatis";
+"settings.updates.title" = "Pembaruan";
+"settings.updates.detail" = "Pickmic hanya memakai internet untuk mencari versi baru.";
+"settings.updates.auto.title" = "Cari Pembaruan Secara Otomatis";
+"settings.updates.auto.detail" = "Sekali sehari. Anda yang memilih kapan memasang.";
+"settings.updates.version" = "Versi %1$@";
+"settings.updates.lastCheck" = "Pencarian terakhir: %1$@";
+"settings.updates.never" = "Belum pernah mencari pembaruan";
+"settings.updates.checkNow" = "Cari Sekarang";
 
 /* Notifications */
 "notification.kept.title" = "Mikrofon dipertahankan";

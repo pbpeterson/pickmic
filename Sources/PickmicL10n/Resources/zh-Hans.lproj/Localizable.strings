@@ -37,6 +37,14 @@
 "settings.language.title" = "语言";
 "settings.language.detail" = "默认使用 Mac 的语言。";
 "language.automatic" = "自动";
+"settings.updates.title" = "更新";
+"settings.updates.detail" = "Pickmic 只在查找新版本时使用互联网。";
+"settings.updates.auto.title" = "自动检查更新";
+"settings.updates.auto.detail" = "每天一次。由你决定何时安装。";
+"settings.updates.version" = "版本 %1$@";
+"settings.updates.lastCheck" = "上次检查：%1$@";
+"settings.updates.never" = "尚未检查更新";
+"settings.updates.checkNow" = "立即检查";
 
 /* Notifications */
 "notification.kept.title" = "已保留麦克风";

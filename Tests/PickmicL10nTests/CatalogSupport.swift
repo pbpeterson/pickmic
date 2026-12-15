@@ -15,11 +15,16 @@ extension L10n.Key {
         case .subtitleBuiltIn, .subtitleBluetooth, .subtitleUSB, .subtitleOther,
              .subtitleInUseBest, .subtitleInUseSystem, .subtitleIgnored, .subtitleDisconnected: 34
         case .badgeConnected, .badgeDisconnected: 16
-        case .priorityTitle, .generalTitle: 40
+        case .priorityTitle, .generalTitle, .updatesTitle: 40
         case .priorityDetail: 90
         case .generalDetail: 80
-        case .loginTitle, .notifyTitle, .restoreTitle: 44
-        case .loginDetail, .notifyDetail, .restoreDetail: 66
+        case .updatesDetail: 80
+        case .loginTitle, .notifyTitle, .restoreTitle, .updatesAutoTitle: 44
+        case .loginDetail, .notifyDetail, .restoreDetail, .updatesAutoDetail: 66
+        case .updatesVersion: 30
+        case .updatesLastCheck: 50
+        case .updatesNever: 36
+        case .updatesCheckNow: 20
         case .languageTitle: 30
         case .languageDetail: 46
         case .languageAutomatic: 16
@@ -44,10 +49,16 @@ extension L10n.Key {
              .subtitleInUseBest, .subtitleInUseSystem, .subtitleIgnored, .subtitleDisconnected:
             L10n.Box(width: 204, fontSize: 11, weight: .regular)
         case .badgeConnected, .badgeDisconnected: L10n.Box(width: 110, fontSize: 11, weight: .medium)
-        case .priorityTitle, .generalTitle: L10n.Box(width: 512, fontSize: 15, weight: .semibold)
-        case .priorityDetail, .generalDetail: L10n.Box(width: 512, fontSize: 12, weight: .regular)
-        case .loginTitle, .notifyTitle, .restoreTitle: L10n.Box(width: 426, fontSize: 13, weight: .regular)
-        case .loginDetail, .notifyDetail, .restoreDetail: L10n.Box(width: 426, fontSize: 12, weight: .regular)
+        case .priorityTitle, .generalTitle, .updatesTitle: L10n.Box(width: 512, fontSize: 15, weight: .semibold)
+        case .priorityDetail, .generalDetail, .updatesDetail: L10n.Box(width: 512, fontSize: 12, weight: .regular)
+        case .loginTitle, .notifyTitle, .restoreTitle, .updatesAutoTitle: L10n.Box(width: 426, fontSize: 13, weight: .regular)
+        case .loginDetail, .notifyDetail, .restoreDetail, .updatesAutoDetail: L10n.Box(width: 426, fontSize: 12, weight: .regular)
+        // Figma "Update row": the text column is 512 - 2 * 16 padding - 16 gap - 170 (largest button) = 294 wide.
+        case .updatesVersion: L10n.Box(width: 294, fontSize: 13, weight: .regular)
+        // The date is longest in a text such as "Last checked: yesterday, 12:50 PM"; the test fills %1$@ with a device name.
+        case .updatesLastCheck, .updatesNever: L10n.Box(width: 294, fontSize: 12, weight: .regular)
+        // Figma "Button" / Label: the button is at most 170 wide (16 padding on each side), Label/L.
+        case .updatesCheckNow: L10n.Box(width: 138, fontSize: 13, weight: .medium)
         // Figma "Language row": the text column is 294 wide (510 - 2 * 16 padding - 16 gap - 168 pop-up).
         case .languageTitle: L10n.Box(width: 294, fontSize: 13, weight: .regular)
         case .languageDetail: L10n.Box(width: 294, fontSize: 12, weight: .regular)
@@ -92,6 +103,14 @@ extension L10n.Key {
         case .restoreDetail: "Help text of that setting."
         case .languageTitle: "Setting name: the language of the app. A pop-up button sits on the right of it."
         case .languageDetail: "Help text of that setting. The default choice is 'Automatic', which follows the language of the Mac."
+        case .updatesTitle: "Heading of the settings section about app updates."
+        case .updatesDetail: "Help text under that heading. The app uses the internet only to look for new versions."
+        case .updatesAutoTitle: "Setting name: the app looks for new versions by itself. A switch sits on the right of it."
+        case .updatesAutoDetail: "Help text of that setting: it checks once a day, and the user chooses when to install."
+        case .updatesVersion: "Shows the version of the app. %1$@ = version number such as 0.1.0. Keep the placeholder."
+        case .updatesLastCheck: "Under the version: when the app last looked for updates. %1$@ = a short date and time such as 'today, 12:50'. Keep the placeholder."
+        case .updatesNever: "Under the version: the app did not look for updates yet. Replaces the whole 'last check' line."
+        case .updatesCheckNow: "Button label: look for a new version now. Short: the button is at most 170 pt wide, one line."
         case .languageAutomatic: "Value of the language pop-up when the app follows the language of the Mac. It is also the first item of the language menu. Short: it sits in a 122 pt label."
         case .notificationKeptTitle: "Notification title: a new device connected but the app kept the current microphone."
         case .notificationKeptBody: "Notification body. %1$@ = name of the new device that was ignored, %2$@ = name of the microphone that stays. Keep both placeholders; you may reorder them."

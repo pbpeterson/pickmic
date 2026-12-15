@@ -37,6 +37,14 @@
 "settings.language.title" = "Язык";
 "settings.language.detail" = "По умолчанию используется язык Mac.";
 "language.automatic" = "Автоматически";
+"settings.updates.title" = "Обновления";
+"settings.updates.detail" = "Pickmic использует интернет только для поиска новых версий.";
+"settings.updates.auto.title" = "Автоматически искать обновления";
+"settings.updates.auto.detail" = "Раз в день. Вы сами выбираете, когда установить.";
+"settings.updates.version" = "Версия %1$@";
+"settings.updates.lastCheck" = "Последняя проверка: %1$@";
+"settings.updates.never" = "Проверок ещё не было";
+"settings.updates.checkNow" = "Проверить";
 
 /* Notifications */
 "notification.kept.title" = "Микрофон не изменён";

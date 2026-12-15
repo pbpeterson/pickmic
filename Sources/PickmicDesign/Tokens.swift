@@ -113,5 +113,6 @@ public enum PK {
         public static let popUpWidth: CGFloat = 168               // Figma "Pop-up button" (fixed in every state)
         public static let popUpHeight: CGFloat = 28
         public static let popUpChevron: CGFloat = 14
+        public static let buttonHeight: CGFloat = 28              // Figma "Button" (width follows the text)
     }
 }

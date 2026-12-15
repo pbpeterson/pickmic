@@ -37,6 +37,14 @@
 "settings.language.title" = "Idioma";
 "settings.language.detail" = "Por padrão, usa o idioma do Mac.";
 "language.automatic" = "Automático";
+"settings.updates.title" = "Atualizações";
+"settings.updates.detail" = "O Pickmic só usa a internet para buscar versões novas.";
+"settings.updates.auto.title" = "Buscar atualizações automaticamente";
+"settings.updates.auto.detail" = "Uma vez por dia. Você escolhe quando instalar.";
+"settings.updates.version" = "Versão %1$@";
+"settings.updates.lastCheck" = "Última busca: %1$@";
+"settings.updates.never" = "Ainda não buscou atualizações";
+"settings.updates.checkNow" = "Buscar agora";
 
 /* Notifications */
 "notification.kept.title" = "Microfone mantido";

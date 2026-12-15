@@ -45,6 +45,10 @@ public final class AppModel {
     private var notifyState: Bool
     private var restoreState: Bool
     private var openAtLoginState: Bool
+    // Mirrors of the updater, so the views redraw when they change. `refreshUpdates()` reads them again.
+    private var automaticUpdatesState = false
+    private var lastUpdateCheckState: Date?
+    private var canCheckForUpdatesState = false
 
     @ObservationIgnored private let provider: any AudioDeviceProviding
     @ObservationIgnored private let settings: any SettingsStoring
@@ -52,6 +56,8 @@ public final class AppModel {
     @ObservationIgnored private let loginItem: any LoginItemManaging
     /// Nil in tests and in builds without Sparkle. The Settings section hides itself then.
     @ObservationIgnored let updater: (any Updating)?
+    /// The app version shown in the Updates section, for example "0.1.0".
+    @ObservationIgnored let appVersion: String
     @ObservationIgnored private let engine: SwitchEngine
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var transports: [String: AudioTransport] = [:]
@@ -61,9 +67,11 @@ public final class AppModel {
         settings: any SettingsStoring,
         notifier: any Notifying,
         loginItem: any LoginItemManaging,
-        updater: (any Updating)? = nil
+        updater: (any Updating)? = nil,
+        appVersion: String = AppModel.bundleVersion
     ) {
         self.updater = updater
+        self.appVersion = appVersion
         self.provider = provider
         self.settings = settings
         self.notifier = notifier
@@ -77,6 +85,12 @@ public final class AppModel {
         let saved = settings.languageOverride.flatMap { L10n.supportedLanguages.contains($0) ? $0 : nil }
         self.language = saved
         L10n.setOverride(saved)
+        refreshUpdates()
+    }
+
+    /// `CFBundleShortVersionString` of the main bundle. Tests pass their own version instead.
+    public nonisolated static var bundleVersion: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
     }
 
     // MARK: Settings mirrors
@@ -120,6 +134,80 @@ public final class AppModel {
         L10n.setOverride(valid)
         reload()
         languageRevision += 1
+    }
+
+    // MARK: Updates
+
+    /// True when the app has an updater. The Settings section is hidden otherwise.
+    public var showsUpdates: Bool { updater != nil }
+
+    /// Check for updates once a day. Setting it writes through to the updater.
+    public var automaticallyChecksForUpdates: Bool {
+        get { automaticUpdatesState }
+        set {
+            guard let updater else { return }
+            updater.automaticallyChecksForUpdates = newValue
+            refreshUpdates()
+        }
+    }
+
+    /// The end of the last check, or `nil` when no check ran yet.
+    public var lastUpdateCheck: Date? { lastUpdateCheckState }
+
+    /// False while a check or an install runs. The "Check Now" button is disabled then.
+    public var canCheckForUpdates: Bool { canCheckForUpdatesState }
+
+    /// "Versão 0.1.0".
+    public var versionText: String { L10n.format(.updatesVersion, appVersion) }
+
+    /// "Última busca: hoje, 12:50", or the "no check yet" text.
+    public var lastCheckText: String {
+        guard let date = lastUpdateCheckState else { return L10n.string(.updatesNever) }
+        return L10n.format(.updatesLastCheck, Self.relativeDateText(date))
+    }
+
+    /// A short date and time, with "today" and "yesterday" in words, in the language of the app
+    /// (not the language of the Mac).
+    static func relativeDateText(_ date: Date) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = Locale(identifier: L10n.currentLanguage)
+        formatter.dateStyle = .short
+        formatter.timeStyle = .short
+        formatter.doesRelativeDateFormatting = true
+        // The text sits after "Última busca:", so "Hoje" becomes "hoje".
+        let text = formatter.string(from: date)
+        return text.prefix(1).lowercased(with: formatter.locale) + text.dropFirst()
+    }
+
+    /// The user pressed "Check Now". Does nothing when a check already runs.
+    public func checkForUpdates() {
+        guard let updater, updater.canCheckForUpdates else { return }
+        updater.checkForUpdates()
+        refreshUpdates()
+    }
+
+    /// Reads the updater again. Each value is written only when it changed, so the views do not redraw for nothing.
+    public func refreshUpdates() {
+        guard let updater else { return }
+        if automaticUpdatesState != updater.automaticallyChecksForUpdates {
+            automaticUpdatesState = updater.automaticallyChecksForUpdates
+        }
+        if lastUpdateCheckState != updater.lastUpdateCheckDate {
+            lastUpdateCheckState = updater.lastUpdateCheckDate
+        }
+        if canCheckForUpdatesState != updater.canCheckForUpdates {
+            canCheckForUpdatesState = updater.canCheckForUpdates
+        }
+    }
+
+    /// Keeps the Updates section fresh while the Settings window is open: the updater has no callback,
+    /// so this reads it again every second. The caller cancels the task when the window goes away.
+    /// Polling is the simplest correct option here: three cheap property reads, and no change in the contract.
+    public func watchUpdates() async {
+        while !Task.isCancelled {
+            refreshUpdates()
+            try? await Task.sleep(for: .seconds(1))
+        }
     }
 
     // MARK: Lifecycle

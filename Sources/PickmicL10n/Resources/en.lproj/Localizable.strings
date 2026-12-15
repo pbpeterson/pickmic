@@ -37,6 +37,14 @@
 "settings.language.title" = "Language";
 "settings.language.detail" = "Uses the Mac language by default.";
 "language.automatic" = "Automatic";
+"settings.updates.title" = "Updates";
+"settings.updates.detail" = "Pickmic only uses the internet to look for new versions.";
+"settings.updates.auto.title" = "Check for Updates Automatically";
+"settings.updates.auto.detail" = "Once a day. You choose when to install.";
+"settings.updates.version" = "Version %1$@";
+"settings.updates.lastCheck" = "Last checked: %1$@";
+"settings.updates.never" = "Not checked yet";
+"settings.updates.checkNow" = "Check Now";
 
 /* Notifications */
 "notification.kept.title" = "Microphone Kept";

@@ -180,3 +180,24 @@ func appWaitUntil(timeout: Duration = .seconds(2), _ condition: @Sendable () -> 
     }
     return condition()
 }
+
+/// Updater double. Tests change the public properties to act like the real updater.
+@MainActor
+final class AppFakeUpdater: Updating {
+    var automaticallyChecksForUpdates: Bool
+    var lastUpdateCheckDate: Date?
+    var canCheckForUpdates: Bool
+    private(set) var checkCount = 0
+
+    init(automatic: Bool = true, lastCheck: Date? = nil, canCheck: Bool = true) {
+        automaticallyChecksForUpdates = automatic
+        lastUpdateCheckDate = lastCheck
+        canCheckForUpdates = canCheck
+    }
+
+    /// A real check makes the updater busy until it ends.
+    func checkForUpdates() {
+        checkCount += 1
+        canCheckForUpdates = false
+    }
+}

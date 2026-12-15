@@ -4,6 +4,8 @@ import PickmicL10n
 
 /// The Settings window content. Figma frame "04 · Ajustes", node "Content":
 /// window width 560, side padding 24, bottom padding 24, gap 24. macOS draws the title bar.
+/// Frame "12 · Ajustes · atualizações": the Updates section adds 201 pt (570 -> 771). The window
+/// has no fixed height, so it grows with the content; without an updater the section is gone.
 public struct SettingsView: View {
     @Bindable private var model: AppModel
     // `State` without the attribute: the Command Line Tools have no SwiftUIMacros plugin.
@@ -62,6 +64,24 @@ public struct SettingsView: View {
                     isOn: $model.restoreSystemDefaultOnDisable
                 )
             }
+
+            if model.showsUpdates {
+                SectionTitle(L10n.string(.updatesTitle), detail: L10n.string(.updatesDetail))
+                ListGroup {
+                    SettingRow(
+                        title: L10n.string(.updatesAutoTitle),
+                        detail: L10n.string(.updatesAutoDetail),
+                        isOn: $model.automaticallyChecksForUpdates
+                    )
+                    SettingButtonRow(
+                        title: model.versionText,
+                        detail: model.lastCheckText,
+                        buttonTitle: L10n.string(.updatesCheckNow),
+                        isEnabled: model.canCheckForUpdates,
+                        action: { model.checkForUpdates() }
+                    )
+                }
+            }
         }
         // A new identity after a language change draws every text again in the new language.
         .id(model.languageRevision)
@@ -74,5 +94,7 @@ public struct SettingsView: View {
         .background(PK.Colors.bgSurface)
         .background(TitleBarHeightReader { nativeTitleBar.wrappedValue = $0 })
         .preferredColorScheme(.dark)
+        // Refreshes when the window opens, then every second until it closes.
+        .task { await model.watchUpdates() }
     }
 }
