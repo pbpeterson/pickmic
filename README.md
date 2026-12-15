@@ -12,7 +12,7 @@ You need a Mac with macOS 26 or later. Pickmic runs on Apple Silicon and on Inte
 
 ### Option 1: download the app (no Swift needed)
 
-1. Download `Pickmic-0.1.0.dmg`. TODO: add the download link after the first release. A `.zip` is also made.
+1. Download the `.dmg` file from the [latest release](https://github.com/pbpeterson/pickmic/releases/latest). A `.zip` is also there.
 2. Open the disk image. Drag `Pickmic.app` onto `Applications`.
 3. Open `Pickmic` from `/Applications`. macOS says it cannot check the app. This is expected (see Limits).
 4. Open **System Settings**, then **Privacy & Security**. Scroll down and click **Open Anyway**.
