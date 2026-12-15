@@ -44,6 +44,8 @@ rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BINARY" "$APP/Contents/MacOS/Pickmic"
 cp "$ROOT/Resources/Info.plist" "$APP/Contents/Info.plist"
+# The app icon. Info.plist names it with CFBundleIconFile. Rebuild it with scripts/make-icns.sh.
+cp "$ROOT/Resources/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 # The app texts: SwiftPM puts them in a resource bundle next to the executable. The app looks for it
 # in Contents/Resources.

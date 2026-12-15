@@ -35,6 +35,19 @@ struct BundlePackagingTests {
         #expect(plist["NSHumanReadableCopyright"] as? String == "Pickmic")
     }
 
+    @Test func appIconIsAValidIcnsFileWithAllSizes() throws {
+        let root = repoRoot()
+        let plist = try readPlist(root.appendingPathComponent("Resources/Info.plist"))
+        #expect(plist["CFBundleIconFile"] as? String == "AppIcon")
+        let icon = try Data(contentsOf: root.appendingPathComponent("Resources/AppIcon.icns"))
+        #expect(String(decoding: icon.prefix(4), as: UTF8.self) == "icns")
+        // The source PNG is 1024 x 1024: the PNG header holds the width and height at bytes 16 to 23.
+        let png = try Data(contentsOf: root.appendingPathComponent("Resources/AppIcon-1024.png"))
+        let width = png[16..<20].reduce(0) { $0 << 8 | Int($1) }
+        let height = png[20..<24].reduce(0) { $0 << 8 | Int($1) }
+        #expect(width == 1024 && height == 1024)
+    }
+
     @Test func infoPlistAsksMallocToSaveSpace() throws {
         // This setting cuts the idle memory of the app by about 15%. Measured with `footprint`.
         let plist = try readPlist(repoRoot().appendingPathComponent("Resources/Info.plist"))
@@ -90,6 +103,10 @@ struct BundlePackagingTests {
         let plist = try readPlist(app.appendingPathComponent("Contents/Info.plist"))
         #expect(plist["CFBundleIdentifier"] as? String == "app.pickmic.Pickmic")
         #expect(plist["LSUIElement"] as? Bool == true)
+
+        // The icon travels with the app, and Info.plist names it.
+        #expect(fm.fileExists(atPath: app.appendingPathComponent("Contents/Resources/AppIcon.icns").path))
+        #expect(plist["CFBundleIconFile"] as? String == "AppIcon")
 
         // The texts travel with the app, in Contents/Resources (where L10n looks for them).
         #expect(fm.fileExists(atPath: app.appendingPathComponent(
