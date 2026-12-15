@@ -50,7 +50,7 @@ By default, automatic mode is on, notifications are on, **Open at Login** is off
 ## What Pickmic does not do
 
 - It does not record audio. It only reads the list of devices and the default input.
-- It has no network code.
+- It uses the network only to check for updates. See Updates.
 - It has no Dock icon. It is a menu bar app only.
 
 ## Permissions
@@ -62,11 +62,12 @@ Pickmic needs very little from macOS.
 | Open Anyway (Privacy & Security) | The first time you open a downloaded copy. The app is not notarized. | Yes, once. It asks for an administrator password or Touch ID. |
 | Notifications | At first launch. Pickmic asks to show alerts. | No. If you refuse, Pickmic still switches the microphone. It does not tell you. |
 | Login Items | Only when you turn on **Open at Login**. macOS can show a notice. | No. |
+| Network | Only to check for updates. Pickmic asks on the second launch. | No. You can turn it off in Settings. |
 
 Pickmic does not need these:
 
 - **Microphone access.** The code never reads audio. It reads the device list and sets the default input.
-- **Accessibility, Full Disk Access or network access.** The code does not use them.
+- **Accessibility or Full Disk Access.** The code does not use them.
 - **An administrator password to switch the microphone.** The switch runs as a normal user.
 
 ## Settings
@@ -80,6 +81,20 @@ Open the menu bar icon, then **Pickmic Settings…**. The names below are the En
 | Notify When Switching | Show a banner when Pickmic switches or ignores a device. |
 | Restore Default When Off | When you turn automatic mode off, set the input macOS would choose. |
 | Language | Follow the Mac, or pick one of the 7 languages. |
+| Check for Updates Automatically | Let Pickmic look for a new version on its own. |
+| Check Now | Look for a new version right now. |
+
+## Updates
+
+Pickmic updates itself. It uses [Sparkle](https://sparkle-project.org). It reads one file from GitHub to see if a new version exists.
+
+- On the second launch, Pickmic asks if it may check for updates automatically. You can say no.
+- It sends no personal data. Pickmic does not add anything of its own.
+- To turn it off, clear **Check for Updates Automatically** in Settings.
+- To check by hand, click **Check Now** in Settings.
+- Each update has a signature. Pickmic installs it only if the signature is valid.
+
+Version 0.1.0 has no updater. If you have it, download the next version by hand once. After that, updates are automatic.
 
 ## Limits
 
@@ -106,6 +121,24 @@ The script runs `swift test` with the right plugin path for the Command Line Too
 | `PickmicApp` | The `@main` entry point. |
 
 To add a language, add `Resources/<id>.lproj/Localizable.strings` with all keys in `PickmicL10n`.
+
+## Release
+
+A release needs a signing key for Sparkle. Do this setup once:
+
+1. Download the Sparkle tools from the [Sparkle releases](https://github.com/sparkle-project/Sparkle/releases). Use the same version as in `Package.resolved`.
+2. Run `bin/generate_keys`. It saves the private key in your login Keychain. It prints the public key.
+3. Put the public key in `Resources/Info.plist` as `SUPublicEDKey`.
+4. Run `bin/generate_keys -x sparkle_private_key`. It writes the private key to a file.
+5. Copy the content of that file into the repository secret `SPARKLE_ED_PRIVATE_KEY`. Then delete the file.
+6. Keep a safe backup of the key. If you lose it, old versions cannot trust new updates.
+
+Then, for each release:
+
+1. Set `CFBundleShortVersionString` in `Resources/Info.plist`. Raise `CFBundleVersion` too.
+2. Push a tag, for example `v0.2.0`. It must match the version.
+
+The workflow tests the app and builds the dmg and zip. It signs the zip and makes `appcast.xml`. It uploads all three files to the GitHub release. If the secret is missing, the workflow stops.
 
 ## License
 
