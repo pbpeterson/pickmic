@@ -97,6 +97,12 @@ struct MenuComponentsTests {
         #expect(size == CGSize(width: 304, height: 28))
     }
 
+    @Test func shortcutLabelIsDrawnFromTheKeyThatIsBound() {
+        #expect(MenuItemRow.label(for: KeyboardShortcut(",", modifiers: .command)) == "⌘,")
+        #expect(MenuItemRow.label(for: KeyboardShortcut("q", modifiers: .command)) == "⌘Q")
+        #expect(MenuItemRow.label(for: KeyboardShortcut("q", modifiers: [.command, .shift])) == "⇧⌘Q")
+    }
+
     // MARK: SectionDivider
 
     @Test func dividerIsOnePointHigh() {

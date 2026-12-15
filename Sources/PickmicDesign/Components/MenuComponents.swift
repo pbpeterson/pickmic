@@ -134,13 +134,32 @@ public struct SectionHeader: View {
 public struct MenuItemRow: View {
     public let title: String
     public let shortcut: String?
+    public let keyboardShortcut: KeyboardShortcut?
     public let action: () -> Void
 
     // See DeviceRow: `State` without the attribute, because the SwiftUIMacros plugin is missing.
     private let hoverState = State(initialValue: false)
 
+    /// A row with a shortcut label that is only drawn. Pressing the keys does nothing.
     public init(_ title: String, shortcut: String? = nil, action: @escaping () -> Void) {
-        self.title = title; self.shortcut = shortcut; self.action = action
+        self.title = title; self.shortcut = shortcut; self.keyboardShortcut = nil; self.action = action
+    }
+
+    /// A row whose label and key come from one shortcut, so the text never promises a key that does nothing.
+    public init(_ title: String, keyboardShortcut: KeyboardShortcut, action: @escaping () -> Void) {
+        self.title = title; self.shortcut = Self.label(for: keyboardShortcut)
+        self.keyboardShortcut = keyboardShortcut; self.action = action
+    }
+
+    /// The label macOS menus draw for a shortcut, for example "⌘," or "⇧⌘Q".
+    static func label(for shortcut: KeyboardShortcut) -> String {
+        let modifiers = shortcut.modifiers
+        var text = ""
+        if modifiers.contains(.control) { text += "⌃" }
+        if modifiers.contains(.option) { text += "⌥" }
+        if modifiers.contains(.shift) { text += "⇧" }
+        if modifiers.contains(.command) { text += "⌘" }
+        return text + String(shortcut.key.character).uppercased()
     }
 
     public var body: some View {
@@ -148,6 +167,7 @@ public struct MenuItemRow: View {
             MenuItemRowContent(title: title, shortcut: shortcut, isHovering: hoverState.wrappedValue)
         }
         .buttonStyle(.plain)
+        .keyboardShortcut(keyboardShortcut)
         .onHover { hoverState.wrappedValue = $0 }
     }
 }

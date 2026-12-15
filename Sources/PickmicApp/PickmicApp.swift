@@ -15,6 +15,8 @@ private struct MenuContent: View {
             openSettings: {
                 NSApp.activate()
                 openSettingsAction.wrappedValue()
+                // SwiftUI opens the window without focus when the app has no Dock icon. Focus it.
+                Task { @MainActor in await SettingsWindowFocus.bringToFront() }
             },
             openSoundSettings: {
                 if let url = URL(string: "x-apple.systempreferences:com.apple.Sound-Settings.extension") {

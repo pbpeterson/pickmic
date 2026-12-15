@@ -42,9 +42,9 @@ public struct MenuPopoverView: View {
                 }
             }
             SectionDivider()
-            MenuItemRow(L10n.string(.menuSettings), shortcut: "⌘,", action: openSettings)
+            MenuItemRow(L10n.string(.menuSettings), keyboardShortcut: KeyboardShortcut(",", modifiers: .command), action: openSettings)
             MenuItemRow(L10n.string(.menuSound), action: openSoundSettings)
-            MenuItemRow(L10n.string(.menuQuit), shortcut: "⌘Q", action: quit)
+            MenuItemRow(L10n.string(.menuQuit), keyboardShortcut: KeyboardShortcut("q", modifiers: .command), action: quit)
         }
         // A new identity after a language change draws every text again in the new language.
         .id(model.languageRevision)
