@@ -37,7 +37,9 @@ struct PickmicApp: App {
             provider: CoreAudioDeviceProvider(),
             settings: UserDefaultsSettingsStore(),
             notifier: UserNotificationCenterNotifier(),
-            loginItem: SMAppServiceLoginItem()
+            loginItem: SMAppServiceLoginItem(),
+            // AppModel keeps the updater alive for the whole run.
+            updater: SparkleUpdater()
         )
         self.model = model
         NSApplication.shared.setActivationPolicy(.accessory)

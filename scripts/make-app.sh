@@ -63,8 +63,37 @@ while language="$(plutil -extract "CFBundleLocalizations.$index" raw -o - "$APP/
     index=$((index + 1))
 done
 
+# Sparkle (auto-update). SwiftPM puts the framework next to the executable.
+SPARKLE="$BIN_DIR/Sparkle.framework"
+if [ ! -d "$SPARKLE" ]; then
+    SPARKLE="$ROOT/.build/artifacts/sparkle/Sparkle/Sparkle.xcframework/macos-arm64_x86_64/Sparkle.framework"
+fi
+if [ ! -d "$SPARKLE" ]; then
+    echo "Sparkle.framework not found. Run swift build first." >&2
+    exit 1
+fi
+mkdir -p "$APP/Contents/Frameworks"
+# ditto keeps the symbolic links of the framework.
+ditto "$SPARKLE" "$APP/Contents/Frameworks/Sparkle.framework"
+# The linker adds the rpath (see Package.swift). A binary that links Sparkle without it cannot start.
+EXEC="$APP/Contents/MacOS/Pickmic"
+if otool -L "$EXEC" | grep -q "Sparkle.framework" &&
+    ! otool -l "$EXEC" | grep -q "path @executable_path/../Frameworks "; then
+    echo "the executable has no rpath to Contents/Frameworks" >&2
+    exit 1
+fi
+
+# Ad-hoc sign from the inside out. Sparkle ships with its own signature. Replace it with ours, so
+# every part of the app has the same (ad-hoc) identity and the library validation accepts it.
+FRAMEWORK="$APP/Contents/Frameworks/Sparkle.framework"
+B="$FRAMEWORK/Versions/B"
+codesign --force --sign - "$B/XPCServices/Installer.xpc"
+codesign --force --sign - "$B/XPCServices/Downloader.xpc"
+codesign --force --sign - "$B/Autoupdate"
+codesign --force --sign - "$B/Updater.app"
+codesign --force --sign - "$FRAMEWORK"
 codesign --force --sign - "$APP"
 plutil -lint "$APP/Contents/Info.plist"
-codesign --verify --strict "$APP"
+codesign --verify --deep --strict "$APP"
 
 echo "$APP"
