@@ -19,7 +19,8 @@ env:
 
 jobs:
   release:
-    runs-on: macos-26
+    # Intel runner: the Arm64 runners often wait in a long queue. The build makes a universal app on either.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
 
