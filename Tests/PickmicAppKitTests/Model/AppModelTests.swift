@@ -131,7 +131,8 @@ import PickmicL10n
         let settings = AppFakeSettings(priorityUIDs: ["airpods", "builtin"], knownDeviceNames: AppFixture.names)
         let (model, provider, _, notifier, _) = makeModel(defaultUID: "airpods", settings: settings)
         await model.start()
-        try? await Task.sleep(for: .milliseconds(100)) // let the engine see AirPods as the input first
+        // Read 1 = reload() in start(). Read 2 = the first engine pass: it now knows AirPods are the input.
+        #expect(await appWaitUntil { provider.defaultInputCallCount >= 2 })
         provider.disconnect(uid: "airpods", fallbackUID: "builtin") // macOS already picks the built-in mic
         let posted = await appWaitUntil { !notifier.posts.isEmpty }
         #expect(posted)
@@ -145,7 +146,8 @@ import PickmicL10n
         let (model, provider, _, notifier, _) = makeModel(
             devices: [AppFixture.builtIn], defaultUID: "builtin", settings: settings)
         await model.start()
-        try? await Task.sleep(for: .milliseconds(100)) // let the engine see the built-in mic as the input first
+        // Read 1 = reload() in start(). Read 2 = the first engine pass: it now knows the built-in mic is the input.
+        #expect(await appWaitUntil { provider.defaultInputCallCount >= 2 })
         provider.connect(AppFixture.airpods, becomesDefault: true) // macOS already picks the AirPods
         let posted = await appWaitUntil { !notifier.posts.isEmpty }
         #expect(posted)

@@ -9,6 +9,7 @@ final class AppFakeProvider: AudioDeviceProviding {
         var devices: [AudioDevice]
         var defaultUID: String?
         var setCalls: [String] = []
+        var defaultInputCallCount = 0
         var continuations: [Int: AsyncStream<Void>.Continuation] = [:]
         var nextToken = 0
     }
@@ -20,7 +21,12 @@ final class AppFakeProvider: AudioDeviceProviding {
     }
 
     func inputDevices() throws -> [AudioDevice] { state.withLock { $0.devices } }
-    func defaultInputUID() throws -> String? { state.withLock { $0.defaultUID } }
+    func defaultInputUID() throws -> String? {
+        state.withLock {
+            $0.defaultInputCallCount += 1
+            return $0.defaultUID
+        }
+    }
 
     func setDefaultInput(uid: String) throws {
         state.withLock {
@@ -45,6 +51,9 @@ final class AppFakeProvider: AudioDeviceProviding {
 
     var setCalls: [String] { state.withLock { $0.setCalls } }
     var currentDefaultUID: String? { state.withLock { $0.defaultUID } }
+    /// How many times anyone read the default input. A reconcile reads it after the device list,
+    /// so a new read means the engine knows the current input.
+    var defaultInputCallCount: Int { state.withLock { $0.defaultInputCallCount } }
 
     func emitChange() {
         let targets = state.withLock { Array($0.continuations.values) }
@@ -171,7 +180,8 @@ enum AppFixture {
 }
 
 /// Polls `condition` until it is true or the timeout passes.
-func appWaitUntil(timeout: Duration = .seconds(2), _ condition: @Sendable () -> Bool) async -> Bool {
+/// Returns as soon as `condition` is true. The long timeout only matters on slow CI machines.
+func appWaitUntil(timeout: Duration = .seconds(10), _ condition: @Sendable () -> Bool) async -> Bool {
     let clock = ContinuousClock()
     let deadline = clock.now + timeout
     while clock.now < deadline {

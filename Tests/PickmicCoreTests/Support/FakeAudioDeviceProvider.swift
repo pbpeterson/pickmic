@@ -106,7 +106,8 @@ enum FakeAudioError: Error, Equatable {
 }
 
 /// Polls `condition` until it is true or the timeout passes. Returns the final result.
-func waitUntil(timeout: Duration = .seconds(2), _ condition: @Sendable () -> Bool) async -> Bool {
+/// Returns as soon as `condition` is true. The long timeout only matters on slow CI machines.
+func waitUntil(timeout: Duration = .seconds(10), _ condition: @Sendable () -> Bool) async -> Bool {
     let clock = ContinuousClock()
     let deadline = clock.now + timeout
     while clock.now < deadline {
