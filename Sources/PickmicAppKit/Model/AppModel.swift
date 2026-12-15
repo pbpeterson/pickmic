@@ -50,6 +50,8 @@ public final class AppModel {
     @ObservationIgnored private let settings: any SettingsStoring
     @ObservationIgnored private let notifier: any Notifying
     @ObservationIgnored private let loginItem: any LoginItemManaging
+    /// Nil in tests and in builds without Sparkle. The Settings section hides itself then.
+    @ObservationIgnored let updater: (any Updating)?
     @ObservationIgnored private let engine: SwitchEngine
     @ObservationIgnored private var tasks: [Task<Void, Never>] = []
     @ObservationIgnored private var transports: [String: AudioTransport] = [:]
@@ -58,8 +60,10 @@ public final class AppModel {
         provider: any AudioDeviceProviding,
         settings: any SettingsStoring,
         notifier: any Notifying,
-        loginItem: any LoginItemManaging
+        loginItem: any LoginItemManaging,
+        updater: (any Updating)? = nil
     ) {
+        self.updater = updater
         self.provider = provider
         self.settings = settings
         self.notifier = notifier
