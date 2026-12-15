@@ -43,6 +43,8 @@
 	<true/>
 	<key>SUFeedURL</key>
 	<string>https://github.com/pbpeterson/pickmic/releases/latest/download/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>8HbJcHFmX2pqnybVGh6ck8pmGDUDWKQf1xTXEhwWlQw=</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Pickmic</string>
 </dict>
