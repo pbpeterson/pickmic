@@ -43,6 +43,8 @@
 "notification.kept.body" = "%1$@ conectado. Mantendo %2$@ como entrada.";
 "notification.switched.title" = "Microfone trocado";
 "notification.switched.body" = "Usando %1$@ como entrada.";
+"notification.disconnected.body" = "%1$@ desconectado. Usando %2$@.";
+"notification.connected.body" = "%1$@ conectado e em uso como entrada.";
 
 /* Accessibility */
 "accessibility.selected" = "Selecionado, %1$@";

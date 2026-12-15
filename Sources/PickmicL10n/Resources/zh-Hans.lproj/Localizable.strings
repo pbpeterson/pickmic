@@ -43,6 +43,8 @@
 "notification.kept.body" = "%1$@ 已连接。继续使用 %2$@ 作为输入。";
 "notification.switched.title" = "已切换麦克风";
 "notification.switched.body" = "正在使用 %1$@ 作为输入。";
+"notification.disconnected.body" = "%1$@ 已断开。正在使用 %2$@ 作为输入。";
+"notification.connected.body" = "%1$@ 已连接，正在用作输入。";
 
 /* Accessibility */
 "accessibility.selected" = "已选择，%1$@";

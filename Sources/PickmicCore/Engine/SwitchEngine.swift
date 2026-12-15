@@ -10,6 +10,8 @@ public actor SwitchEngine {
     private var previouslyConnected: Set<String>?
     /// Connected device UIDs in arrival order since launch (oldest first).
     private var arrivalOrder: [String] = []
+    /// The default input at the end of the previous reconcile. Nil before the first one.
+    private var previousInput: AudioDevice?
 
     /// - Parameter settleDelay: wait after a change event before reconciling, so bursts settle.
     public init(
@@ -31,14 +33,28 @@ public actor SwitchEngine {
         let appeared = track(devices)
         learn(devices)
 
+        // The input of the previous pass, if it is gone now.
+        let lost = previousInput.flatMap { previous in devices.contains { $0.id == previous.id } ? nil : previous }
+        // A device that just connected and is already the input. A manual choice never matches:
+        // that device was connected before.
+        let arrived = current.flatMap { current in
+            current.id != previousInput?.id && appeared.contains { $0.id == current.id } ? current : nil
+        }
+        previousInput = current
+
         guard settings.automaticEnabled else { return .none }
 
         let priority = settings.priorityUIDs
         if let desired = PriorityPolicy.desiredInput(priority: priority, connected: devices),
            desired.id != currentUID {
             try provider.setDefaultInput(uid: desired.id)
+            previousInput = desired
+            if let lost { return .disconnected(lost: lost, now: desired) }
             return .switched(to: desired, from: current)
         }
+
+        if let lost, let current { return .disconnected(lost: lost, now: current) }
+        if let arrived { return .connected(arrived) }
 
         guard let current, let currentRank = priority.firstIndex(of: current.id) else { return .none }
         let ignored = appeared.first { device in

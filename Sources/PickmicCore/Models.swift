@@ -29,4 +29,8 @@ public enum SwitchOutcome: Sendable, Equatable {
     case switched(to: AudioDevice, from: AudioDevice?)
     /// A new device connected, but a higher priority device stays as the input.
     case kept(current: AudioDevice, ignored: AudioDevice)
+    /// The input device disconnected. `now` is the new input: macOS picked it, or the engine set it.
+    case disconnected(lost: AudioDevice, now: AudioDevice)
+    /// A device connected and macOS made it the input, as the policy wants. The engine changed nothing.
+    case connected(AudioDevice)
 }

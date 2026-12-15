@@ -119,6 +119,99 @@ struct SwitchEngineTests {
         #expect(outcome == .switched(to: Fixture.builtIn, from: Fixture.airpods))
     }
 
+    // MARK: disconnected
+
+    @Test func reportsDisconnectWhenMacOSAlreadyPickedTheBestDevice() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn, Fixture.airpods], defaultUID: "airpods")
+        let settings = InMemorySettings(priorityUIDs: ["airpods", "builtin"])
+        let engine = makeEngine(provider, settings)
+        #expect(try await engine.reconcile() == .none)
+
+        provider.disconnect(uid: "airpods", fallbackUID: "builtin")
+        #expect(try await engine.reconcile() == .disconnected(lost: Fixture.airpods, now: Fixture.builtIn))
+        #expect(provider.setCalls.isEmpty)
+        #expect(try await engine.reconcile() == .none) // reported once only
+    }
+
+    @Test func reportsDisconnectWhenEngineMustFixTheFallback() async throws {
+        let provider = FakeAudioDeviceProvider(
+            devices: [Fixture.builtIn, Fixture.usb, Fixture.airpods], defaultUID: "airpods")
+        let settings = InMemorySettings(priorityUIDs: ["airpods", "usb", "builtin"])
+        let engine = makeEngine(provider, settings)
+        #expect(try await engine.reconcile() == .none)
+
+        provider.disconnect(uid: "airpods", fallbackUID: "builtin")
+        #expect(try await engine.reconcile() == .disconnected(lost: Fixture.airpods, now: Fixture.usb))
+        #expect(provider.setCalls == ["usb"])
+        #expect(try await engine.reconcile() == .none)
+    }
+
+    @Test func disconnectOfAnotherDeviceIsSilent() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn, Fixture.airpods], defaultUID: "builtin")
+        let settings = InMemorySettings(priorityUIDs: ["builtin", "airpods"])
+        let engine = makeEngine(provider, settings)
+        _ = try await engine.reconcile()
+
+        provider.disconnect(uid: "airpods")
+        #expect(try await engine.reconcile() == .none)
+    }
+
+    @Test func automaticOffNeverReportsDisconnect() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn, Fixture.airpods], defaultUID: "airpods")
+        let settings = InMemorySettings(priorityUIDs: ["airpods", "builtin"], automaticEnabled: false)
+        let engine = makeEngine(provider, settings)
+        _ = try await engine.reconcile()
+
+        provider.disconnect(uid: "airpods", fallbackUID: "builtin")
+        #expect(try await engine.reconcile() == .none)
+    }
+
+    @Test func noDisconnectWhenAllDevicesAreGone() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.airpods], defaultUID: "airpods")
+        let settings = InMemorySettings(priorityUIDs: ["airpods"])
+        let engine = makeEngine(provider, settings)
+        _ = try await engine.reconcile()
+
+        provider.disconnect(uid: "airpods")
+        #expect(try await engine.reconcile() == .none)
+    }
+
+    // MARK: connected
+
+    @Test func reportsConnectWhenMacOSPicksTheNewBestDevice() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn], defaultUID: "builtin")
+        let settings = InMemorySettings(priorityUIDs: ["airpods", "builtin"])
+        let engine = makeEngine(provider, settings)
+        #expect(try await engine.reconcile() == .none)
+
+        provider.connect(Fixture.airpods, becomesDefault: true)
+        #expect(try await engine.reconcile() == .connected(Fixture.airpods))
+        #expect(provider.setCalls.isEmpty)
+        #expect(try await engine.reconcile() == .none) // reported once only
+    }
+
+    @Test func manualChoiceOfAConnectedDeviceIsSilent() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn, Fixture.airpods], defaultUID: "builtin")
+        let settings = InMemorySettings(priorityUIDs: ["builtin", "airpods"])
+        let engine = makeEngine(provider, settings)
+        _ = try await engine.reconcile()
+
+        // What the menu does with automatic mode on: move to the top, then set the input.
+        settings.priorityUIDs = ["airpods", "builtin"]
+        try provider.setDefaultInput(uid: "airpods")
+        #expect(try await engine.reconcile() == .none)
+    }
+
+    @Test func automaticOffNeverReportsConnect() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn], defaultUID: "builtin")
+        let settings = InMemorySettings(priorityUIDs: ["airpods", "builtin"], automaticEnabled: false)
+        let engine = makeEngine(provider, settings)
+        _ = try await engine.reconcile()
+
+        provider.connect(Fixture.airpods, becomesDefault: true)
+        #expect(try await engine.reconcile() == .none)
+    }
+
     // MARK: restoreSystemChoice
 
     @Test func restoreSelectsMostRecentlyArrivedDevice() async throws {

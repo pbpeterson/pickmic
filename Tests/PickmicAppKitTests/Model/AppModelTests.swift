@@ -127,6 +127,33 @@ import PickmicL10n
         #expect(notifier.posts.first?.body == L10n.format(.notificationSwitchedBody, "MacBook Air"))
     }
 
+    @Test func airPodsPutAwayPostsDisconnectedNotification() async {
+        let settings = AppFakeSettings(priorityUIDs: ["airpods", "builtin"], knownDeviceNames: AppFixture.names)
+        let (model, provider, _, notifier, _) = makeModel(defaultUID: "airpods", settings: settings)
+        await model.start()
+        try? await Task.sleep(for: .milliseconds(100)) // let the engine see AirPods as the input first
+        provider.disconnect(uid: "airpods", fallbackUID: "builtin") // macOS already picks the built-in mic
+        let posted = await appWaitUntil { !notifier.posts.isEmpty }
+        #expect(posted)
+        #expect(notifier.posts.first?.title == L10n.string(.notificationSwitchedTitle))
+        #expect(notifier.posts.first?.body == L10n.format(.notificationDisconnectedBody, "AirPods de Pedro", "MacBook Air"))
+        #expect(provider.setCalls.isEmpty)
+    }
+
+    @Test func airPodsTakenOutPostsConnectedNotification() async {
+        let settings = AppFakeSettings(priorityUIDs: ["airpods", "builtin"], knownDeviceNames: AppFixture.names)
+        let (model, provider, _, notifier, _) = makeModel(
+            devices: [AppFixture.builtIn], defaultUID: "builtin", settings: settings)
+        await model.start()
+        try? await Task.sleep(for: .milliseconds(100)) // let the engine see the built-in mic as the input first
+        provider.connect(AppFixture.airpods, becomesDefault: true) // macOS already picks the AirPods
+        let posted = await appWaitUntil { !notifier.posts.isEmpty }
+        #expect(posted)
+        #expect(notifier.posts.first?.title == L10n.string(.notificationSwitchedTitle))
+        #expect(notifier.posts.first?.body == L10n.format(.notificationConnectedBody, "AirPods de Pedro"))
+        #expect(provider.setCalls.isEmpty)
+    }
+
     @Test func noNotificationWhenDisabled() async {
         let settings = AppFakeSettings(
             priorityUIDs: ["builtin"], notifyOnSwitch: false, knownDeviceNames: AppFixture.names

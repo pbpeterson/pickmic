@@ -240,7 +240,7 @@ public final class AppModel {
         reload()
         guard settings.notifyOnSwitch else { return }
         switch outcome {
-        case .switched, .kept:
+        case .switched, .kept, .disconnected, .connected:
             if let content = NotificationContent.make(for: outcome) {
                 await notifier.post(title: content.title, body: content.body)
             }

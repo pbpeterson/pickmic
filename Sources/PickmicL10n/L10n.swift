@@ -71,6 +71,8 @@ public enum L10n {
         case notificationKeptBody = "notification.kept.body"
         case notificationSwitchedTitle = "notification.switched.title"
         case notificationSwitchedBody = "notification.switched.body"
+        case notificationDisconnectedBody = "notification.disconnected.body"
+        case notificationConnectedBody = "notification.connected.body"
         // Accessibility (read by VoiceOver, not drawn)
         case accessibilitySelected = "accessibility.selected"
         case accessibilityOn = "accessibility.on"

@@ -24,7 +24,8 @@ extension L10n.Key {
         case .languageDetail: 46
         case .languageAutomatic: 16
         case .notificationKeptTitle, .notificationSwitchedTitle: 40
-        case .notificationKeptBody, .notificationSwitchedBody: 100
+        case .notificationKeptBody, .notificationSwitchedBody, .notificationDisconnectedBody,
+             .notificationConnectedBody: 100
         case .accessibilitySelected: 60
         case .accessibilityOn, .accessibilityOff: 20
         }
@@ -53,7 +54,8 @@ extension L10n.Key {
         // Figma "Pop-up button" / Label: 122 wide, Label/L.
         case .languageAutomatic: L10n.Box(width: 122, fontSize: 13, weight: .medium)
         case .notificationKeptTitle, .notificationSwitchedTitle: L10n.Box(width: 288, fontSize: 13, weight: .semibold)
-        case .notificationKeptBody, .notificationSwitchedBody: L10n.Box(width: 288, fontSize: 12, weight: .regular, lines: 2)
+        case .notificationKeptBody, .notificationSwitchedBody, .notificationDisconnectedBody,
+             .notificationConnectedBody: L10n.Box(width: 288, fontSize: 12, weight: .regular, lines: 2)
         case .accessibilitySelected, .accessibilityOn, .accessibilityOff: nil
         }
     }
@@ -95,6 +97,8 @@ extension L10n.Key {
         case .notificationKeptBody: "Notification body. %1$@ = name of the new device that was ignored, %2$@ = name of the microphone that stays. Keep both placeholders; you may reorder them."
         case .notificationSwitchedTitle: "Notification title: the app changed the microphone."
         case .notificationSwitchedBody: "Notification body. %1$@ = name of the microphone now in use. Keep the placeholder."
+        case .notificationDisconnectedBody: "Notification body: the microphone in use was disconnected. %1$@ = name of the disconnected device, %2$@ = name of the microphone now in use. Keep both placeholders; you may reorder them."
+        case .notificationConnectedBody: "Notification body: a device connected and macOS made it the input. %1$@ = name of that device. Keep the placeholder."
         case .accessibilitySelected: "VoiceOver value of the selected microphone. %1$@ = its subtitle (for example 'In use')."
         case .accessibilityOn: "VoiceOver value of a switch that is on."
         case .accessibilityOff: "VoiceOver value of a switch that is off."

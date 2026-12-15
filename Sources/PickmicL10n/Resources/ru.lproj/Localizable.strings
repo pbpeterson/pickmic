@@ -43,6 +43,8 @@
 "notification.kept.body" = "Подключено: %1$@. Остаётся вход: %2$@.";
 "notification.switched.title" = "Микрофон изменён";
 "notification.switched.body" = "Теперь вход: %1$@.";
+"notification.disconnected.body" = "Отключено: %1$@. Теперь вход: %2$@.";
+"notification.connected.body" = "Подключено и используется как вход: %1$@.";
 
 /* Accessibility */
 "accessibility.selected" = "Выбрано, %1$@";

@@ -43,6 +43,8 @@
 "notification.kept.body" = "%1$@ terhubung. %2$@ tetap menjadi input.";
 "notification.switched.title" = "Mikrofon diganti";
 "notification.switched.body" = "%1$@ kini menjadi input.";
+"notification.disconnected.body" = "%1$@ terputus. %2$@ kini menjadi input.";
+"notification.connected.body" = "%1$@ terhubung dan kini menjadi input.";
 
 /* Accessibility */
 "accessibility.selected" = "Dipilih, %1$@";

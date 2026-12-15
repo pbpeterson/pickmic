@@ -38,7 +38,7 @@ To keep Pickmic, copy `.build/app/Pickmic.app` to `/Applications`. Then turn on 
 - **Picks the microphone for you.** Pickmic follows a priority list. The first connected microphone in the list is the input.
 - **Starts with a good order.** Built-in first, then USB, then Bluetooth, then other. Equal types sort by name. You can change it.
 - **Switches back when a device steals the input.** A new device can become the input. If a better one is connected, Pickmic sets the better one again.
-- **Tells you.** It shows a notification when it switches or ignores a new device. You can turn this off.
+- **Tells you.** It shows a notification when it switches, when it ignores a new device, when the microphone in use disconnects, and when a new microphone connects and becomes the input. You can turn this off.
 - **Lets you choose by hand.** Click a microphone in the menu. With automatic mode on, it moves to the top of the list. With automatic mode off, it sets the input and leaves the list as it is.
 - **Lets you reorder.** In Pickmic Settings, drag the microphones to change the priority. Devices you unplugged stay in the list.
 - **Can step aside.** Turn automatic mode off and Pickmic never changes the input. You can ask it to give the choice back to macOS (the device that connected last).

@@ -28,6 +28,22 @@ struct NotificationContentTests {
         #expect(content.body == L10n.format(.notificationSwitchedBody, "MacBook Pro Microphone"))
     }
 
+    @Test func disconnectedProducesSwitchedTitleAndDisconnectedBody() throws {
+        let content = try #require(
+            NotificationContent.make(for: .disconnected(lost: Self.airpods, now: Self.builtIn)))
+        #expect(content.title == L10n.string(.notificationSwitchedTitle))
+        #expect(content.body == L10n.format(.notificationDisconnectedBody, "AirPods de Paulo", "MacBook Pro Microphone"))
+        #expect(content.body.contains("AirPods de Paulo"))
+        #expect(content.body.contains("MacBook Pro Microphone"))
+    }
+
+    @Test func connectedProducesSwitchedTitleAndConnectedBody() throws {
+        let content = try #require(NotificationContent.make(for: .connected(Self.airpods)))
+        #expect(content.title == L10n.string(.notificationSwitchedTitle))
+        #expect(content.body == L10n.format(.notificationConnectedBody, "AirPods de Paulo"))
+        #expect(content.body.contains("AirPods de Paulo"))
+    }
+
     @Test func bodiesUseEveryPlaceholderWithTheRightName() throws {
         let current = AudioDevice(id: "c", name: "CurrentNameXyz", transport: .builtIn)
         let ignored = AudioDevice(id: "i", name: "IgnoredNameQrs", transport: .bluetooth)

@@ -15,6 +15,13 @@ public enum NotificationContent {
             )
         case .switched(let to, _):
             return (L10n.string(.notificationSwitchedTitle), L10n.format(.notificationSwitchedBody, to.name))
+        case .disconnected(let lost, let now):
+            return (
+                L10n.string(.notificationSwitchedTitle),
+                L10n.format(.notificationDisconnectedBody, lost.name, now.name)
+            )
+        case .connected(let device):
+            return (L10n.string(.notificationSwitchedTitle), L10n.format(.notificationConnectedBody, device.name))
         }
     }
 }
