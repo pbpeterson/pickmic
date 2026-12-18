@@ -117,14 +117,36 @@ import PickmicL10n
         #expect(provider.currentDefaultUID == "builtin")
     }
 
-    @Test func switchBackPostsNotificationWhenEnabled() async {
-        let (model, provider, _, notifier, _) = makeModel(defaultUID: "builtin")
-        await model.start() // needs agent-engine
-        provider.connect(AppFixture.webcam, becomesDefault: true)
+    @Test(arguments: [true, false])
+    func keepingSameMicrophoneOnConnectPostsNoNotification(macOSStealsDefault: Bool) async {
+        let (model, provider, _, notifier, _) = makeModel(
+            devices: [AppFixture.builtIn], defaultUID: "builtin"
+        )
+        await model.start()
+        #expect(await appWaitUntil { provider.defaultInputCallCount >= 2 })
+        provider.connect(AppFixture.airpods, becomesDefault: macOSStealsDefault)
+        if macOSStealsDefault {
+            #expect(await appWaitUntil { provider.currentDefaultUID == "builtin" })
+        } else {
+            #expect(await appWaitUntil { provider.defaultInputCallCount >= 3 })
+        }
+        try? await Task.sleep(for: .milliseconds(100))
+        #expect(notifier.posts.isEmpty)
+    }
+
+    @Test func switchingToDifferentMicrophonePostsNotificationWhenEnabled() async {
+        let settings = AppFakeSettings(priorityUIDs: ["webcam", "airpods"], knownDeviceNames: AppFixture.names)
+        let (model, provider, _, notifier, _) = makeModel(
+            devices: [AppFixture.airpods], defaultUID: "airpods", settings: settings
+        )
+        await model.start()
+        #expect(await appWaitUntil { provider.defaultInputCallCount >= 2 })
+        provider.connect(AppFixture.webcam, becomesDefault: false)
         let posted = await appWaitUntil { !notifier.posts.isEmpty }
         #expect(posted)
+        #expect(provider.currentDefaultUID == "webcam")
         #expect(notifier.posts.first?.title == L10n.string(.notificationSwitchedTitle))
-        #expect(notifier.posts.first?.body == L10n.format(.notificationSwitchedBody, "MacBook Air"))
+        #expect(notifier.posts.first?.body == L10n.format(.notificationSwitchedBody, AppFixture.webcam.name))
     }
 
     @Test func airPodsPutAwayPostsDisconnectedNotification() async {
@@ -158,12 +180,15 @@ import PickmicL10n
 
     @Test func noNotificationWhenDisabled() async {
         let settings = AppFakeSettings(
-            priorityUIDs: ["builtin"], notifyOnSwitch: false, knownDeviceNames: AppFixture.names
+            priorityUIDs: ["webcam", "airpods"], notifyOnSwitch: false, knownDeviceNames: AppFixture.names
         )
-        let (model, provider, _, notifier, _) = makeModel(defaultUID: "builtin", settings: settings)
-        await model.start() // needs agent-engine
-        provider.connect(AppFixture.webcam, becomesDefault: true)
-        _ = await appWaitUntil { provider.currentDefaultUID == "builtin" }
+        let (model, provider, _, notifier, _) = makeModel(
+            devices: [AppFixture.airpods], defaultUID: "airpods", settings: settings
+        )
+        await model.start()
+        #expect(await appWaitUntil { provider.defaultInputCallCount >= 2 })
+        provider.connect(AppFixture.webcam, becomesDefault: false)
+        #expect(await appWaitUntil { provider.currentDefaultUID == "webcam" })
         try? await Task.sleep(for: .milliseconds(100))
         #expect(notifier.posts.isEmpty)
     }

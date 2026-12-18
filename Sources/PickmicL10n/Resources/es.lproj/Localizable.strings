@@ -31,7 +31,7 @@
 "settings.login.title" = "Abrir al iniciar sesión";
 "settings.login.detail" = "Pickmic se inicia junto con el Mac.";
 "settings.notify.title" = "Avisar al cambiar";
-"settings.notify.detail" = "Muestra una notificación al ignorar un micrófono.";
+"settings.notify.detail" = "Muestra una notificación cuando cambia el micrófono.";
 "settings.restore.title" = "Volver al predeterminado al desactivar";
 "settings.restore.detail" = "Devuelve la elección a macOS con el modo automático desactivado.";
 "settings.language.title" = "Idioma";
@@ -47,8 +47,6 @@
 "settings.updates.checkNow" = "Buscar ahora";
 
 /* Notifications */
-"notification.kept.title" = "Micrófono mantenido";
-"notification.kept.body" = "%1$@ conectado. Se mantiene %2$@ como entrada.";
 "notification.switched.title" = "Micrófono cambiado";
 "notification.switched.body" = "Se usa %1$@ como entrada.";
 "notification.disconnected.body" = "%1$@ desconectado. Se usa %2$@.";

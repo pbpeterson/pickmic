@@ -31,7 +31,7 @@
 "settings.login.title" = "登录时打开";
 "settings.login.detail" = "Pickmic 随 Mac 一同启动。";
 "settings.notify.title" = "切换时通知我";
-"settings.notify.detail" = "忽略麦克风时显示通知。";
+"settings.notify.detail" = "切换麦克风时显示通知。";
 "settings.restore.title" = "关闭时恢复默认";
 "settings.restore.detail" = "自动选择关闭后，将选择权交还给 macOS。";
 "settings.language.title" = "语言";
@@ -47,8 +47,6 @@
 "settings.updates.checkNow" = "立即检查";
 
 /* Notifications */
-"notification.kept.title" = "已保留麦克风";
-"notification.kept.body" = "%1$@ 已连接。继续使用 %2$@ 作为输入。";
 "notification.switched.title" = "已切换麦克风";
 "notification.switched.body" = "正在使用 %1$@ 作为输入。";
 "notification.disconnected.body" = "%1$@ 已断开。正在使用 %2$@ 作为输入。";

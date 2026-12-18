@@ -31,7 +31,7 @@
 "settings.login.title" = "Открывать при входе";
 "settings.login.detail" = "Pickmic запускается вместе с Mac.";
 "settings.notify.title" = "Уведомлять о смене";
-"settings.notify.detail" = "Показывает уведомление, когда микрофон игнорируется.";
+"settings.notify.detail" = "Показывает уведомление, когда микрофон меняется.";
 "settings.restore.title" = "Отдавать выбор macOS при выключении";
 "settings.restore.detail" = "Отдаёт выбор macOS, когда автоматический режим выключен.";
 "settings.language.title" = "Язык";
@@ -47,8 +47,6 @@
 "settings.updates.checkNow" = "Проверить";
 
 /* Notifications */
-"notification.kept.title" = "Микрофон не изменён";
-"notification.kept.body" = "Подключено: %1$@. Остаётся вход: %2$@.";
 "notification.switched.title" = "Микрофон изменён";
 "notification.switched.body" = "Теперь вход: %1$@.";
 "notification.disconnected.body" = "Отключено: %1$@. Теперь вход: %2$@.";

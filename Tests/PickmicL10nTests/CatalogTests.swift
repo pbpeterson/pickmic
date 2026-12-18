@@ -100,7 +100,7 @@ private func placeholders(in text: String) -> [String] {
     }
 
     @Test func formatFillsPositionalArguments() {
-        let text = L10n.format(.notificationKeptBody, "AirPods", "MacBook")
+        let text = L10n.format(.notificationDisconnectedBody, "AirPods", "MacBook")
         #expect(text.contains("AirPods") && text.contains("MacBook"))
     }
 

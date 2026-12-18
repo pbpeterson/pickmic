@@ -13,11 +13,8 @@ struct NotificationContentTests {
         #expect(NotificationContent.make(for: .none) == nil)
     }
 
-    @Test func keptProducesKeptStrings() throws {
-        let content = try #require(
-            NotificationContent.make(for: .kept(current: Self.builtIn, ignored: Self.airpods)))
-        #expect(content.title == L10n.string(.notificationKeptTitle))
-        #expect(content.body == L10n.format(.notificationKeptBody, "AirPods de Paulo", "MacBook Pro Microphone"))
+    @Test func keptProducesNoContent() {
+        #expect(NotificationContent.make(for: .kept(current: Self.builtIn, ignored: Self.airpods)) == nil)
     }
 
     @Test(arguments: [true, false])
@@ -46,14 +43,14 @@ struct NotificationContentTests {
 
     @Test func bodiesUseEveryPlaceholderWithTheRightName() throws {
         let current = AudioDevice(id: "c", name: "CurrentNameXyz", transport: .builtIn)
-        let ignored = AudioDevice(id: "i", name: "IgnoredNameQrs", transport: .bluetooth)
-        let kept = try #require(NotificationContent.make(for: .kept(current: current, ignored: ignored)))
-        #expect(kept.body.contains("CurrentNameXyz"))
-        #expect(kept.body.contains("IgnoredNameQrs"))
-        // Positional order: %1$@ is the ignored device, %2$@ is the current one.
-        #expect(kept.body == L10n.format(.notificationKeptBody, "IgnoredNameQrs", "CurrentNameXyz"))
-        let switched = try #require(NotificationContent.make(for: .switched(to: current, from: ignored)))
+        let lost = AudioDevice(id: "i", name: "LostNameQrs", transport: .bluetooth)
+        let disconnected = try #require(NotificationContent.make(for: .disconnected(lost: lost, now: current)))
+        #expect(disconnected.body.contains("CurrentNameXyz"))
+        #expect(disconnected.body.contains("LostNameQrs"))
+        // Positional order: %1$@ is the disconnected device, %2$@ is the current one.
+        #expect(disconnected.body == L10n.format(.notificationDisconnectedBody, "LostNameQrs", "CurrentNameXyz"))
+        let switched = try #require(NotificationContent.make(for: .switched(to: current, from: lost)))
         #expect(switched.body.contains("CurrentNameXyz"))
-        #expect(!switched.body.contains("IgnoredNameQrs"))
+        #expect(!switched.body.contains("LostNameQrs"))
     }
 }

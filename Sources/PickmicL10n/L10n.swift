@@ -75,8 +75,6 @@ public enum L10n {
         case updatesNever = "settings.updates.never"
         case updatesCheckNow = "settings.updates.checkNow"
         // Notifications
-        case notificationKeptTitle = "notification.kept.title"
-        case notificationKeptBody = "notification.kept.body"
         case notificationSwitchedTitle = "notification.switched.title"
         case notificationSwitchedBody = "notification.switched.body"
         case notificationDisconnectedBody = "notification.disconnected.body"

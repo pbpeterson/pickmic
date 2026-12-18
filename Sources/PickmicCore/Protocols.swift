@@ -20,7 +20,7 @@ public protocol SettingsStoring: AnyObject, Sendable {
     var priorityUIDs: [String] { get set }
     /// When false, the app never changes the default input.
     var automaticEnabled: Bool { get set }
-    /// Show a notification when the engine switches or ignores a device.
+    /// Show a notification when the active microphone changes.
     var notifyOnSwitch: Bool { get set }
     /// When automatic mode turns off, give the default input back to the macOS choice (see engine docs).
     var restoreSystemDefaultOnDisable: Bool { get set }

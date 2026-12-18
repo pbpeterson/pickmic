@@ -25,9 +25,9 @@ public struct AudioDevice: Sendable, Equatable, Hashable, Identifiable {
 public enum SwitchOutcome: Sendable, Equatable {
     /// The default input already matched the policy, and nothing new was ignored.
     case none
-    /// The engine changed the default input.
+    /// The engine changed the active input to a different device.
     case switched(to: AudioDevice, from: AudioDevice?)
-    /// A new device connected, but a higher priority device stays as the input.
+    /// A lower-priority device appeared or stole the input, so the current microphone stays as the input.
     case kept(current: AudioDevice, ignored: AudioDevice)
     /// The input device disconnected. `now` is the new input: macOS picked it, or the engine set it.
     case disconnected(lost: AudioDevice, now: AudioDevice)

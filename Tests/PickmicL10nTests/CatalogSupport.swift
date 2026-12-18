@@ -28,8 +28,8 @@ extension L10n.Key {
         case .languageTitle: 30
         case .languageDetail: 46
         case .languageAutomatic: 16
-        case .notificationKeptTitle, .notificationSwitchedTitle: 40
-        case .notificationKeptBody, .notificationSwitchedBody, .notificationDisconnectedBody,
+        case .notificationSwitchedTitle: 40
+        case .notificationSwitchedBody, .notificationDisconnectedBody,
              .notificationConnectedBody: 100
         case .accessibilitySelected: 60
         case .accessibilityOn, .accessibilityOff: 20
@@ -64,8 +64,8 @@ extension L10n.Key {
         case .languageDetail: L10n.Box(width: 294, fontSize: 12, weight: .regular)
         // Figma "Pop-up button" / Label: 122 wide, Label/L.
         case .languageAutomatic: L10n.Box(width: 122, fontSize: 13, weight: .medium)
-        case .notificationKeptTitle, .notificationSwitchedTitle: L10n.Box(width: 288, fontSize: 13, weight: .semibold)
-        case .notificationKeptBody, .notificationSwitchedBody, .notificationDisconnectedBody,
+        case .notificationSwitchedTitle: L10n.Box(width: 288, fontSize: 13, weight: .semibold)
+        case .notificationSwitchedBody, .notificationDisconnectedBody,
              .notificationConnectedBody: L10n.Box(width: 288, fontSize: 12, weight: .regular, lines: 2)
         case .accessibilitySelected, .accessibilityOn, .accessibilityOff: nil
         }
@@ -97,7 +97,7 @@ extension L10n.Key {
         case .generalDetail: "Help text under the general heading."
         case .loginTitle: "Setting name: start the app when the user logs in to the Mac."
         case .loginDetail: "Help text of that setting."
-        case .notifyTitle: "Setting name: show a notification when the app switches or ignores a microphone."
+        case .notifyTitle: "Setting name: show a notification when the microphone changes."
         case .notifyDetail: "Help text of that setting."
         case .restoreTitle: "Setting name: when automatic mode is turned off, give the choice back to macOS."
         case .restoreDetail: "Help text of that setting."
@@ -112,8 +112,6 @@ extension L10n.Key {
         case .updatesNever: "Under the version: the app did not look for updates yet. Replaces the whole 'last check' line."
         case .updatesCheckNow: "Button label: look for a new version now. Short: the button is at most 170 pt wide, one line."
         case .languageAutomatic: "Value of the language pop-up when the app follows the language of the Mac. It is also the first item of the language menu. Short: it sits in a 122 pt label."
-        case .notificationKeptTitle: "Notification title: a new device connected but the app kept the current microphone."
-        case .notificationKeptBody: "Notification body. %1$@ = name of the new device that was ignored, %2$@ = name of the microphone that stays. Keep both placeholders; you may reorder them."
         case .notificationSwitchedTitle: "Notification title: the app changed the microphone."
         case .notificationSwitchedBody: "Notification body. %1$@ = name of the microphone now in use. Keep the placeholder."
         case .notificationDisconnectedBody: "Notification body: the microphone in use was disconnected. %1$@ = name of the disconnected device, %2$@ = name of the microphone now in use. Keep both placeholders; you may reorder them."

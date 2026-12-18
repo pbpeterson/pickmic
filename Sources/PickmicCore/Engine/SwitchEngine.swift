@@ -40,6 +40,7 @@ public actor SwitchEngine {
         let arrived = current.flatMap { current in
             current.id != previousInput?.id && appeared.contains { $0.id == current.id } ? current : nil
         }
+        let priorInput = previousInput
         previousInput = current
 
         guard settings.automaticEnabled else { return .none }
@@ -50,6 +51,9 @@ public actor SwitchEngine {
             try provider.setDefaultInput(uid: desired.id)
             previousInput = desired
             if let lost { return .disconnected(lost: lost, now: desired) }
+            if desired.id == priorInput?.id {
+                return current.map { .kept(current: desired, ignored: $0) } ?? .none
+            }
             return .switched(to: desired, from: current)
         }
 
@@ -105,6 +109,7 @@ public actor SwitchEngine {
         else { return .none }
 
         try provider.setDefaultInput(uid: target.id)
+        previousInput = target
         return .switched(to: target, from: devices.first { $0.id == currentUID })
     }
 

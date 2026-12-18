@@ -31,7 +31,7 @@
 "settings.login.title" = "Buka saat Login";
 "settings.login.detail" = "Pickmic dibuka bersamaan dengan Mac.";
 "settings.notify.title" = "Beri tahu saat berganti";
-"settings.notify.detail" = "Menampilkan notifikasi saat mikrofon diabaikan.";
+"settings.notify.detail" = "Menampilkan notifikasi saat mikrofon berganti.";
 "settings.restore.title" = "Kembalikan ke default saat nonaktif";
 "settings.restore.detail" = "Mengembalikan pilihan ke macOS saat mode otomatis nonaktif.";
 "settings.language.title" = "Bahasa";
@@ -47,8 +47,6 @@
 "settings.updates.checkNow" = "Cari Sekarang";
 
 /* Notifications */
-"notification.kept.title" = "Mikrofon dipertahankan";
-"notification.kept.body" = "%1$@ terhubung. %2$@ tetap menjadi input.";
 "notification.switched.title" = "Mikrofon diganti";
 "notification.switched.body" = "%1$@ kini menjadi input.";
 "notification.disconnected.body" = "%1$@ terputus. %2$@ kini menjadi input.";

@@ -108,7 +108,7 @@ struct SwitchEngineTests {
         #expect(outcome == .switched(to: Fixture.usb, from: Fixture.airpods))
     }
 
-    @Test func airPodsStealDefaultThenEngineSwitchesBack() async throws {
+    @Test func airPodsStealDefaultThenEngineSwitchesBackAsKept() async throws {
         let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn], defaultUID: "builtin")
         let settings = InMemorySettings(priorityUIDs: ["builtin"])
         let engine = makeEngine(provider, settings)
@@ -116,7 +116,24 @@ struct SwitchEngineTests {
 
         provider.connect(Fixture.airpods, becomesDefault: true)
         let outcome = try await engine.reconcile()
-        #expect(outcome == .switched(to: Fixture.builtIn, from: Fixture.airpods))
+        #expect(outcome == .kept(current: Fixture.builtIn, ignored: Fixture.airpods))
+        #expect(provider.setCalls == ["builtin"])
+    }
+
+    @Test func twoStageBluetoothConnectStillReturnsKept() async throws {
+        let provider = FakeAudioDeviceProvider(devices: [Fixture.builtIn], defaultUID: "builtin")
+        let settings = InMemorySettings(priorityUIDs: ["builtin", "airpods"])
+        let engine = makeEngine(provider, settings)
+        _ = try await engine.reconcile()
+
+        // Stage 1: AirPods appear in the device list, default stays built-in.
+        provider.connect(Fixture.airpods, becomesDefault: false)
+        #expect(try await engine.reconcile() == .kept(current: Fixture.builtIn, ignored: Fixture.airpods))
+
+        // Stage 2: macOS later switches the default input to AirPods, engine restores built-in.
+        try provider.setDefaultInput(uid: "airpods")
+        #expect(try await engine.reconcile() == .kept(current: Fixture.builtIn, ignored: Fixture.airpods))
+        #expect(provider.currentDefaultUID == "builtin")
     }
 
     // MARK: disconnected
@@ -294,7 +311,8 @@ struct SwitchEngineTests {
         #expect(await waitUntil { !outcomes.values.isEmpty })
         task.cancel()
         await task.value
-        #expect(outcomes.values == [.switched(to: Fixture.builtIn, from: Fixture.airpods)])
+        #expect(outcomes.values == [.kept(current: Fixture.builtIn, ignored: Fixture.airpods)])
+        #expect(provider.setCalls == ["builtin"])
     }
 
     @Test func runStopsOnCancellation() async {

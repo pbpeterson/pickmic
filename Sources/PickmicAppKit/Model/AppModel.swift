@@ -101,7 +101,7 @@ public final class AppModel {
         set { Task { await setAutomatic(newValue) } }
     }
 
-    /// Show a notification when the engine switches or keeps the input.
+    /// Show a notification when the active microphone changes.
     public var notifyOnSwitch: Bool {
         get { notifyState }
         set {
@@ -332,11 +332,11 @@ public final class AppModel {
         reload()
         guard settings.notifyOnSwitch else { return }
         switch outcome {
-        case .switched, .kept, .disconnected, .connected:
+        case .switched, .disconnected, .connected:
             if let content = NotificationContent.make(for: outcome) {
                 await notifier.post(title: content.title, body: content.body)
             }
-        case .none:
+        case .none, .kept:
             break
         }
     }
